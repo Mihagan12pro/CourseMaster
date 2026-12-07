@@ -4,5 +4,6 @@
     <File Path=".gitignore" />
     <File Path="docker-compose.yaml" />
   </Folder>
+  <Project Path="CourseMaster.Domain/CourseMaster.Domain.csproj" />
   <Project Path="CourseMaster/CourseMaster.csproj" Id="b73721d8-04d3-453d-823d-02765becf2ca" />
 </Solution>
