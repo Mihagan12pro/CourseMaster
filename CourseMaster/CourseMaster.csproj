@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CourseMaster.Domain\CourseMaster.Domain.csproj" />
+    <ProjectReference Include="..\CourseMaster.Infrastructure.Database\CourseMaster.Infrastructure.Database.csproj" />
   </ItemGroup>
 
 </Project>
