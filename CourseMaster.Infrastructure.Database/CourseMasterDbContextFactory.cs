@@ -1,9 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CourseMaster.Infrastructure.Database
 {
@@ -13,8 +10,10 @@ namespace CourseMaster.Infrastructure.Database
         public CourseMasterDbContext CreateDbContext(string[] args)
         {
             var configuration = new ConfigurationBuilder()
-                .AddEnvironmentVariables()
+                .AddUserSecrets(this.GetType().Assembly)
                 .Build();
+
+
 
             var connectionString = configuration
                 .GetConnectionString("DefaultConnection");
