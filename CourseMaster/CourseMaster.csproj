@@ -18,4 +18,10 @@
     <ProjectReference Include="..\CourseMaster.Infrastructure.Database\CourseMaster.Infrastructure.Database.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\.dockerignore">
+      <Link>.dockerignore</Link>
+    </Content>
+  </ItemGroup>
+
 </Project>
