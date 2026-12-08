@@ -14,7 +14,6 @@ namespace CourseMaster.Infrastructure.Database
                 .Build();
 
 
-
             var connectionString = configuration
                 .GetConnectionString("DefaultConnection");
 
