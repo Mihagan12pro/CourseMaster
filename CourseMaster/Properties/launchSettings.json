@@ -6,7 +6,9 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "http://localhost:5192"
+      "applicationUrl": "http://localhost:5192",
+      "launchBrowser": true,
+      "launchUrl": "swagger/index.html"
     },
     "https": {
       "commandName": "Project",
