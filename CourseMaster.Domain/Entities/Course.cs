@@ -1,4 +1,5 @@
 ﻿using CourseMaster.Domain.Enums;
+using System.Text.Json.Serialization;
 
 namespace CourseMaster.Domain.Entities
 {
@@ -10,6 +11,7 @@ namespace CourseMaster.Domain.Entities
 
         public string? Description { get; set; }
 
+        [JsonConverter(typeof(JsonStringEnumConverter))]
         public required CourseStatus Status { get; set; }
     }
 }

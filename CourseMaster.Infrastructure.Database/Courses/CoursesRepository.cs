@@ -19,7 +19,7 @@ namespace CourseMaster.Infrastructure.Database.Courses
                 Status = CourseStatus.Created
             };
 
-            await _dbContext.Cources.AddAsync(course, token);
+            await _dbContext.Courses.AddAsync(course, token);
             await _dbContext.SaveChangesAsync(token);
 
 
@@ -29,7 +29,7 @@ namespace CourseMaster.Infrastructure.Database.Courses
         public async Task<Course> GetByIdAsync(
             Guid id,
             CancellationToken token)
-                => await _dbContext.Cources.FirstAsync(c => c.Id == id, token);
+                => await _dbContext.Courses.FirstAsync(c => c.Id == id, token);
 
         public async Task EditCourseCard(
             Guid id,
@@ -37,7 +37,7 @@ namespace CourseMaster.Infrastructure.Database.Courses
             string Description,
             CancellationToken token)
         {
-            Course course = await _dbContext.Cources.FirstAsync(
+            Course course = await _dbContext.Courses.FirstAsync(
                 c => c.Id == id, token);
 
             course.Title = Title;
