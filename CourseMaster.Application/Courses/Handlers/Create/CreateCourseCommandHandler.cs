@@ -2,11 +2,20 @@
 {
     internal class CreateCourseCommandHandler : ICommandHandler<CreateCourseCommand, Guid>
     {
+        private readonly ICoursesRepository _repository;
+
         public async Task<Guid> HandleAsync(
             CreateCourseCommand command, 
             CancellationToken token)
         {
-            throw new NotImplementedException();
+            Guid id = await _repository.AddAsync(token);
+
+            return id;
+        }
+
+        public CreateCourseCommandHandler(ICoursesRepository repository)
+        {
+            _repository = repository;
         }
     }
 }

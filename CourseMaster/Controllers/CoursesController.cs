@@ -13,9 +13,9 @@ namespace CourseMaster.Controllers
             [FromServices] ICommandHandler<CreateCourseCommand, Guid> commandHandler, 
             CancellationToken token)
         {
-            return Created();
-        }
+            Guid id = await commandHandler.HandleAsync(new CreateCourseCommand(), token);
 
-        
+            return Created($"{Request.Path}/{id}", id);
+        }
     }
 }

@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using CourseMaster.Application.Courses;
+using CourseMaster.Infrastructure.Database.Courses;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,6 +16,8 @@ namespace CourseMaster.Infrastructure.Database
             {
                 options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"));
             });
+
+            services.AddScoped<ICoursesRepository, CoursesRepository>();
 
             return services;
         }
