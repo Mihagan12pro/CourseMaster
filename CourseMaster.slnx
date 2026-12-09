@@ -1,7 +1,11 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
+    <File Path="docker-compose.yaml" />
+    <File Path="README.md" />
+    <File Path="static/.gitkeeper.txt" />
   </Folder>
+  <Project Path="CourseMaster.Application/CourseMaster.Application.csproj" Id="436d000a-a358-4e90-9a26-376020b3630a" />
   <Project Path="CourseMaster.Domain/CourseMaster.Domain.csproj" />
   <Project Path="CourseMaster.Infrastructure.Database/CourseMaster.Infrastructure.Database.csproj" Id="e035d536-9e5f-4397-b0fd-77788a4a008b" />
   <Project Path="CourseMaster/CourseMaster.csproj" Id="b73721d8-04d3-453d-823d-02765becf2ca" />

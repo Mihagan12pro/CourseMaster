@@ -9,6 +9,15 @@ namespace CourseMaster.Infrastructure.Database
 
         public DbSet<Course> Cources { get; set; }
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Course>()
+                .Property(p => p.Status)
+                .HasConversion<string>(); ;
+        }
+
         public CourseMasterDbContext(DbContextOptions<CourseMasterDbContext> options)
             : base(options)
         {

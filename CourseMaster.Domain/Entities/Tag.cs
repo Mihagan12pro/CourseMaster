@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace CourseMaster.Domain.Entities
+﻿namespace CourseMaster.Domain.Entities
 {
     public class Tag
     {
