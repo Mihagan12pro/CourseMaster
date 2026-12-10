@@ -9,7 +9,7 @@ namespace CourseMaster.Domain.Enums
 
         Moderating,
 
-        Cancelled,
+        Rejected,
 
         Published
     }
