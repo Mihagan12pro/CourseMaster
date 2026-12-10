@@ -4,6 +4,7 @@ using CourseMaster.Application.Courses.Handlers.Create;
 using CourseMaster.Application.Courses.Handlers.EditCard;
 using CourseMaster.Application.Courses.Handlers.GetAll;
 using CourseMaster.Application.Courses.Handlers.GetCard;
+using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Application.Courses.Handlers.Send;
 using CourseMaster.Shared;
 using Microsoft.AspNetCore.Mvc;
@@ -81,6 +82,23 @@ namespace CourseMaster.Controllers
             CancellationToken token)
         {
             var command = new SendCourseCommand(id);
+            await commandHandler.HandleAsync(command, token);
+
+            return Ok();
+        }
+
+        [HttpPost("{id}/card/moderate")]
+        public async Task<IActionResult> AcceptCardAsync(
+            [FromServices] ICommandHandler<ModerateCommand> commandHandler,
+            [FromRoute] Guid id,
+            [FromBody] ModerateDto moderateDto,
+            CancellationToken token)
+        {
+            var command = new ModerateCommand(
+                id, 
+                moderateDto.IsAccepted, 
+                moderateDto.Comment
+            );
             await commandHandler.HandleAsync(command, token);
 
             return Ok();

@@ -1,4 +1,5 @@
-﻿using CourseMaster.Domain.Entities;
+﻿using CourseMaster.Application.Courses.Handlers.Moderate;
+using CourseMaster.Domain.Entities;
 using CourseMaster.Domain.Enums;
 
 namespace CourseMaster.Application.Courses
@@ -30,5 +31,9 @@ namespace CourseMaster.Application.Courses
             int offset,
             CancellationToken token
         );
+
+        Task ModerateAsync(
+            ModerateCommand command,
+            CancellationToken token);
     }
 }

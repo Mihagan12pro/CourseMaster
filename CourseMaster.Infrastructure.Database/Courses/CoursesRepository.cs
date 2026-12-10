@@ -1,7 +1,10 @@
 ﻿using CourseMaster.Application.Courses;
+using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Domain.Entities;
 using CourseMaster.Domain.Enums;
+using CourseMaster.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
+using System.Net.NetworkInformation;
 
 namespace CourseMaster.Infrastructure.Database.Courses
 {
@@ -81,6 +84,52 @@ namespace CourseMaster.Infrastructure.Database.Courses
                 .ToList();
 
             return courses;
+        }
+
+        public async Task ModerateAsync(
+            ModerateCommand command,
+            CancellationToken token)
+        {
+            Course course = await _dbContext.Courses.FirstAsync(c => c.Id == command.Id);
+            if (course.Status == CourseStatus.Moderating)
+            {
+                try
+                {
+                    await _semaphore.WaitAsync();
+
+                    await _dbContext.ModerationSolutions.AddAsync(
+                            new ModerationSolution
+                            {
+                                CourseId = course.Id,
+
+                                DateTime = DateTime.UtcNow,
+
+                                IsAccepted = command.IsAccepted,
+
+                                Comment = command.Comment
+                            }
+                        );
+
+                    if (command.IsAccepted)
+                    {
+                        course.Status = CourseStatus.Published;
+                    }
+                    else
+                    {
+                        course.Status = CourseStatus.Rejected;
+                    }
+
+                    await _dbContext.SaveChangesAsync(token);
+                }
+                catch
+                {
+                    throw;
+                }
+                finally
+                {
+                    _semaphore.Release();
+                }
+            }
         }
 
         public CoursesRepository(CourseMasterDbContext dbContext)
