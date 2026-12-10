@@ -1,13 +1,25 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using CourseMaster.Application.Courses;
+using CourseMaster.Infrastructure.Database.Courses;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CourseMaster.Infrastructure.Database
 {
     public static class DependenciesInjection
     {
-        public static IServiceCollection AddDatabase(this IServiceCollection services)
+        public static IServiceCollection AddDatabase(
+            this IServiceCollection services,
+           IConfiguration configuration)
         {
+            services.AddDbContext<CourseMasterDbContext>(options =>
+            {
+                options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"));
+            });
+
+            services.AddScoped<ICoursesRepository, CoursesRepository>();
+
             return services;
         }
-
     }
 }

@@ -1,4 +1,8 @@
 
+using CourseMaster.Application;
+using CourseMaster.Infrastructure.Database;
+using Microsoft.EntityFrameworkCore;
+
 namespace CourseMaster
 {
     public class Program
@@ -11,8 +15,10 @@ namespace CourseMaster
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
             builder.Services.AddSwaggerGen();
+
+            builder.Services.AddDatabase(builder.Configuration);
+            builder.Services.AddBusinessLogic();
 
             var app = builder.Build();
 
@@ -21,6 +27,13 @@ namespace CourseMaster
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
+            }
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<CourseMasterDbContext>();
+
+                db.Database.Migrate();
             }
 
             app.UseAuthorization();
