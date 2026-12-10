@@ -11,7 +11,6 @@ namespace CourseMaster.Domain.Entities
 
         public string? Description { get; set; }
 
-        [JsonConverter(typeof(JsonStringEnumConverter))]
         public required CourseStatus Status { get; set; }
     }
 }

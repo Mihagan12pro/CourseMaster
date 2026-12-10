@@ -1,5 +1,8 @@
-﻿namespace CourseMaster.Domain.Enums
+﻿using System.Text.Json.Serialization;
+
+namespace CourseMaster.Domain.Enums
 {
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum CourseStatus
     {
         Created,

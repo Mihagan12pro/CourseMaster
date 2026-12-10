@@ -2,15 +2,13 @@
 using CourseMaster.Domain.Entities;
 using CourseMaster.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CourseMaster.Infrastructure.Database.Courses
 {
     internal class CoursesRepository : ICoursesRepository
     {
         private readonly CourseMasterDbContext _dbContext;
+        private readonly SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
         public async Task<Guid> AddAsync(CancellationToken token)
         {
@@ -21,7 +19,6 @@ namespace CourseMaster.Infrastructure.Database.Courses
 
             await _dbContext.Courses.AddAsync(course, token);
             await _dbContext.SaveChangesAsync(token);
-
 
             return course.Id;
         }
@@ -44,6 +41,46 @@ namespace CourseMaster.Infrastructure.Database.Courses
             course.Description = Description;
 
             await _dbContext.SaveChangesAsync(token);
+        }
+
+        public async Task ChangeCourseStatusAsync(
+            Guid id, 
+            CourseStatus status,
+            CancellationToken token)
+        {
+            Course course = await _dbContext.Courses.FirstAsync(
+                c => c.Id == id, token);
+
+
+            try
+            {
+                await _semaphore.WaitAsync();
+
+                course.Status = status;
+
+                await _dbContext.SaveChangesAsync(token);
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                _semaphore.Release();
+            }
+        }
+
+        public async Task<IEnumerable<Course>> GetCoursesAsync(
+            int count,
+            int offset,
+            CancellationToken token)
+        {
+            var courses = _dbContext.Courses
+                .Skip(offset)
+                .Take(count)
+                .ToList();
+
+            return courses;
         }
 
         public CoursesRepository(CourseMasterDbContext dbContext)

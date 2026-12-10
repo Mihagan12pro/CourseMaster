@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CourseMaster.Domain\CourseMaster.Domain.csproj" />
+    <ProjectReference Include="..\CourseMaster.Shared\CourseMaster.Shared.csproj" />
   </ItemGroup>
 
 </Project>
