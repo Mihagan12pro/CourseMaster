@@ -4,14 +4,14 @@ namespace CourseMaster.Application.Courses.Handlers.Send
 {
     internal class SendCourseCommandHandler : ICommandHandler<SendCourseCommand>
     {
-        private readonly ICoursesRepository _repository;
+        private readonly IModeratedSolutionsRepository _repository;
 
         public async Task HandleAsync(
             SendCourseCommand command,
             CancellationToken token)
-                => await _repository.ChangeCourseStatusAsync(command.Id, CourseStatus.Moderating, token);
+                => await _repository.SendForModerationAsync(command.Id, token);
 
-        public SendCourseCommandHandler(ICoursesRepository repository)
+        public SendCourseCommandHandler(IModeratedSolutionsRepository repository)
         {
             _repository = repository;
         }

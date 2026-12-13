@@ -1,6 +1,5 @@
 ﻿using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Domain.Entities;
-using CourseMaster.Domain.Enums;
 
 namespace CourseMaster.Application.Courses
 {
@@ -20,20 +19,10 @@ namespace CourseMaster.Application.Courses
             CancellationToken token
         );
 
-        Task ChangeCourseStatusAsync(
-            Guid id,
-            CourseStatus status,
-            CancellationToken token
-        );
-
         Task<IEnumerable<Course>> GetCoursesAsync(
             int count,
             int offset,
             CancellationToken token
         );
-
-        Task ModerateAsync(
-            ModerateCommand command,
-            CancellationToken token);
     }
 }

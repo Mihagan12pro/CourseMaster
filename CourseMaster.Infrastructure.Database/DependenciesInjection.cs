@@ -1,4 +1,5 @@
 ﻿using CourseMaster.Application.Courses;
+using CourseMaster.Application.Courses.Handlers;
 using CourseMaster.Infrastructure.Database.Courses;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -18,6 +19,7 @@ namespace CourseMaster.Infrastructure.Database
             });
 
             services.AddScoped<ICoursesRepository, CoursesRepository>();
+            services.AddScoped<IModeratedSolutionsRepository, ModeratedSolutionsRepository>();
 
             return services;
         }

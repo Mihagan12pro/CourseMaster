@@ -46,33 +46,6 @@ namespace CourseMaster.Infrastructure.Database.Courses
             await _dbContext.SaveChangesAsync(token);
         }
 
-        public async Task ChangeCourseStatusAsync(
-            Guid id, 
-            CourseStatus status,
-            CancellationToken token)
-        {
-            Course course = await _dbContext.Courses.FirstAsync(
-                c => c.Id == id, token);
-
-
-            try
-            {
-                await _semaphore.WaitAsync();
-
-                course.Status = status;
-
-                await _dbContext.SaveChangesAsync(token);
-            }
-            catch
-            {
-                throw;
-            }
-            finally
-            {
-                _semaphore.Release();
-            }
-        }
-
         public async Task<IEnumerable<Course>> GetCoursesAsync(
             int count,
             int offset,
@@ -84,52 +57,6 @@ namespace CourseMaster.Infrastructure.Database.Courses
                 .ToList();
 
             return courses;
-        }
-
-        public async Task ModerateAsync(
-            ModerateCommand command,
-            CancellationToken token)
-        {
-            Course course = await _dbContext.Courses.FirstAsync(c => c.Id == command.Id);
-            if (course.Status == CourseStatus.Moderating)
-            {
-                try
-                {
-                    await _semaphore.WaitAsync();
-
-                    await _dbContext.ModerationSolutions.AddAsync(
-                            new ModerationSolution
-                            {
-                                CourseId = course.Id,
-
-                                DateTime = DateTime.UtcNow,
-
-                                IsAccepted = command.IsAccepted,
-
-                                Comment = command.Comment
-                            }
-                        );
-
-                    if (command.IsAccepted)
-                    {
-                        course.Status = CourseStatus.Published;
-                    }
-                    else
-                    {
-                        course.Status = CourseStatus.Rejected;
-                    }
-
-                    await _dbContext.SaveChangesAsync(token);
-                }
-                catch
-                {
-                    throw;
-                }
-                finally
-                {
-                    _semaphore.Release();
-                }
-            }
         }
 
         public CoursesRepository(CourseMasterDbContext dbContext)

@@ -2,14 +2,14 @@
 {
     internal class ModerateCommandHandler : ICommandHandler<ModerateCommand>
     {
-        private readonly ICoursesRepository _repository;
+        private readonly IModeratedSolutionsRepository _repository;
 
         public async Task HandleAsync(
             ModerateCommand command,
             CancellationToken token)
                 => await _repository.ModerateAsync(command, token);
 
-        public ModerateCommandHandler(ICoursesRepository repository)
+        public ModerateCommandHandler(IModeratedSolutionsRepository repository)
         {
             _repository = repository;
         }

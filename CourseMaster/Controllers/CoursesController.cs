@@ -4,6 +4,7 @@ using CourseMaster.Application.Courses.Handlers.Create;
 using CourseMaster.Application.Courses.Handlers.EditCard;
 using CourseMaster.Application.Courses.Handlers.GetAll;
 using CourseMaster.Application.Courses.Handlers.GetCard;
+using CourseMaster.Application.Courses.Handlers.GetLastModerated;
 using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Application.Courses.Handlers.Send;
 using CourseMaster.Shared;
@@ -102,6 +103,20 @@ namespace CourseMaster.Controllers
             await commandHandler.HandleAsync(command, token);
 
             return Ok();
+        }
+
+        [HttpGet("moderated/{id}/last")]
+        public async Task<IActionResult> GetLastModeratedAsync(
+            [FromServices] ICommandHandler<GetLastModeratedCommand, GetModerationSolutionDto> commandHandler,
+            [FromRoute] Guid id, 
+            CancellationToken token)
+        {
+            var result = await commandHandler.HandleAsync(
+                new GetLastModeratedCommand(id),
+                token
+            );
+
+            return Ok(result);
         }
     }
 }

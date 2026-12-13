@@ -1,4 +1,5 @@
 ﻿using CourseMaster.Domain.Entities;
+using System.Text.Json.Serialization;
 
 namespace CourseMaster.Domain.ValueObjects
 {
@@ -14,6 +15,7 @@ namespace CourseMaster.Domain.ValueObjects
 
         public string? Comment { get; set; }
 
+        [JsonIgnore]
         public Course? Course { get; set; }
     }
 }
