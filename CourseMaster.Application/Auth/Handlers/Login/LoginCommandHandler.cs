@@ -7,6 +7,7 @@ namespace CourseMaster.Application.Auth.Handlers.Login
     {
         private readonly IUsersRepository _repository;
         private readonly ISecurityService _securityService;
+        private readonly IJwtService _jwtService;
 
         public async Task<string> HandleAsync(
             LoginCommand command, 
@@ -17,17 +18,28 @@ namespace CourseMaster.Application.Auth.Handlers.Login
                 _securityService.HashSha256(command.Password)//Temporary solutions
             );
 
-            if (await _repository.GetUserAsync(login, token) == null)
+            var user = await _repository.GetUserAsync(login, token);
+
+            if (user == null)
                 throw new Exception("Invalid login or password!");//Temporary solution
 
-            return string.Empty;
+            CreateSymmetricTokenDto createSymmetric = new CreateSymmetricTokenDto(
+                user.Id,
+                user.Login,
+                user.Role
+            );
+
+            return _jwtService.CreateJwtSymmetric(createSymmetric);
         }
 
         public LoginCommandHandler(
             ISecurityService securityService,
+            IJwtService jwtService,
             IUsersRepository repository)
         {
             _securityService = securityService;
+            _jwtService = jwtService;
+
             _repository = repository;
         }
     }

@@ -2,7 +2,11 @@ using CourseMaster.Application;
 using CourseMaster.Application.Auth;
 using CourseMaster.Infrastructure.Database;
 using CourseMaster.Infrastructure.Security;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+using System.Text;
 
 namespace CourseMaster
 {
@@ -16,7 +20,29 @@ namespace CourseMaster
 
             builder.Services.AddAuthorization();
 
-            builder.Services.AddSwaggerGen();
+            builder.Services.AddSwaggerGen(options => 
+            {
+                var binDirectory = new DirectoryInfo(AppContext.BaseDirectory);
+                var files = binDirectory.GetFiles("*.xml");
+
+                foreach (var file in files)
+                {
+                    options.IncludeXmlComments(file.FullName);
+                }
+
+                options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
+                {
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT",
+                    Description = "JWT Authorization header using the Bearer scheme."
+                });
+
+                options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+                {
+                    [new OpenApiSecuritySchemeReference("bearer", document)] = []
+                });
+            });
 
             builder.Services.AddDatabaseServices(builder.Configuration);
             builder.Services.AddBusinessServices();
@@ -28,6 +54,43 @@ namespace CourseMaster
                 .ValidateDataAnnotations()
                 .ValidateOnStart();
 
+            builder.Services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+            .AddJwtBearer(options =>
+            {
+                var jwtToken = new JwtSymmetric();
+                var jwtSection = builder.Configuration.GetRequiredSection("JwtOptions");
+
+                jwtToken.Issuer = jwtSection.GetRequiredSection("Issuer").Value;
+                jwtToken.ExpirationMinutes = int.Parse(jwtSection.GetRequiredSection("ExpiredMinutes").Value);
+                jwtToken.SecretKey = jwtSection.GetRequiredSection("SecretKey").Value;
+                jwtToken.Audience = jwtSection.GetRequiredSection("Audience").Value;
+                options.MapInboundClaims = false;
+
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ClockSkew = TimeSpan.Zero,
+
+                    ValidateLifetime = true,
+
+                    ValidateIssuer = true,
+                    ValidIssuer = jwtToken.Issuer,
+
+                    ValidateAudience = true,
+                    ValidAudience = jwtToken.Audience,
+
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(jwtToken.SecretKey)
+                    ),
+
+                    RoleClaimType = "role"
+                };
+            });
+
             builder.WebHost.ConfigureKestrel(options =>
             {
                 options.AddServerHeader = false;
@@ -36,7 +99,6 @@ namespace CourseMaster
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
