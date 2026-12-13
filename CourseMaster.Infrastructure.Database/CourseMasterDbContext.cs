@@ -10,6 +10,10 @@ namespace CourseMaster.Infrastructure.Database
 
         public DbSet<ModerationSolution> ModerationSolutions { get; set; }
 
+        public DbSet<Employee> Employees { get; set; }
+
+        public DbSet<User> Users { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -17,11 +21,25 @@ namespace CourseMaster.Infrastructure.Database
             modelBuilder.Entity<Course>()
                 .Property(p => p.Status)
                 .HasConversion<string>();
-
             modelBuilder.Entity<ModerationSolution>()
                 .HasOne(ms => ms.Course)
                 .WithMany(c => c.ModerationSolutions)
                 .HasForeignKey(c => c.CourseId);
+
+            modelBuilder.Entity<Employee>()
+                .HasIndex(e => e.Email)
+                .IsUnique();
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Login)
+                .IsUnique();
+            modelBuilder.Entity<User>()
+               .Property(p => p.Role)
+               .HasConversion<string>();
+            modelBuilder.Entity<User>()
+                .HasOne(u => u.Employee)
+                .WithMany(e => e.Users)
+                .HasForeignKey(e => e.EmployeeId);
         }
 
         public CourseMasterDbContext(DbContextOptions<CourseMasterDbContext> options)
