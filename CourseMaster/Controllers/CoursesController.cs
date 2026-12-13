@@ -9,14 +9,17 @@ using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Application.Courses.Handlers.Resubmit;
 using CourseMaster.Application.Courses.Handlers.Send;
 using CourseMaster.Shared;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CourseMaster.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class CoursesController : ControllerBase
     {
+        [Authorize(Roles = "Teacher")]
         [HttpPost("create")]
         public async Task<IActionResult> CreateAsync(
             [FromServices] ICommandHandler<CreateCourseCommand, Guid> commandHandler, 
@@ -27,6 +30,7 @@ namespace CourseMaster.Controllers
             return Created($"{Request.Path}/{id}", id);
         }
 
+        [Authorize(Roles = "Admin,Teacher")]
         [HttpGet("all")]
         public async Task<IActionResult> GetAllAsync(
             [FromQuery] int page,
@@ -47,6 +51,7 @@ namespace CourseMaster.Controllers
             return Ok(courses);
         }
 
+        [Authorize(Roles = "Admin,Teacher")]
         [HttpGet("{id}/card/read")]
         public async Task<IActionResult> GetCardAsync(
             [FromRoute] Guid id,
@@ -60,6 +65,7 @@ namespace CourseMaster.Controllers
             return Ok(card);
         }
 
+        [Authorize(Roles = "Teacher")]
         [HttpPost("{id}/card/edit")]
         public async Task<IActionResult> EditCardAsync(
             [FromServices] ICommandHandler<EditCardCommand> commandHandler,
@@ -77,6 +83,7 @@ namespace CourseMaster.Controllers
             return Ok();
         }
 
+        [Authorize(Roles = "Teacher")]
         [HttpPost("{id}/card/send")]
         public async Task<IActionResult> SendCardAsync(
             [FromServices] ICommandHandler<SendCourseCommand> commandHandler,
@@ -89,8 +96,9 @@ namespace CourseMaster.Controllers
             return Ok();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost("{id}/card/moderate")]
-        public async Task<IActionResult> AcceptCardAsync(
+        public async Task<IActionResult> ModerateCardAsync(
             [FromServices] ICommandHandler<ModerateCommand> commandHandler,
             [FromRoute] Guid id,
             [FromBody] ModerateDto moderateDto,
@@ -106,6 +114,7 @@ namespace CourseMaster.Controllers
             return Ok();
         }
 
+        [Authorize(Roles = "Admin,Teacher")]
         [HttpGet("moderated/{id}/last")]
         public async Task<IActionResult> GetLastModeratedAsync(
             [FromServices] ICommandHandler<GetLastModeratedCommand, GetModerationSolutionDto> commandHandler,
@@ -120,8 +129,9 @@ namespace CourseMaster.Controllers
             return Ok(result);
         }
 
-        [HttpPost("moderated/{id}/resubmit")]
-        public async Task<IActionResult> ResubmitCardAsync(
+        [Authorize(Roles = "Teacher")]
+        [HttpPost("moderated/{id}/reopen")]
+        public async Task<IActionResult> ReopenCardAsync(
             [FromServices] ICommandHandler<ResubmitCommand> commandHandler,
             [FromRoute] Guid id,
             CancellationToken token)
