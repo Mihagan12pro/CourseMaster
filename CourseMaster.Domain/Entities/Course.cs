@@ -1,5 +1,5 @@
 ﻿using CourseMaster.Domain.Enums;
-using System.Text.Json.Serialization;
+using CourseMaster.Domain.ValueObjects;
 
 namespace CourseMaster.Domain.Entities
 {
@@ -12,5 +12,7 @@ namespace CourseMaster.Domain.Entities
         public string? Description { get; set; }
 
         public required CourseStatus Status { get; set; }
+
+        public List<ModerationSolution>? ModerationSolutions { get; set; }
     }
 }

@@ -16,7 +16,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209125709_DropTagsTable";
+    public override string LastMigrationId => "20261210154125_AddMigrationSolutions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -46,6 +46,47 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Courses");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.ValueObjects.ModerationSolution", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Comment")
+                    .HasColumnType("text");
+
+                b.Property<Guid>("CourseId")
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("DateTime")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<bool>("IsAccepted")
+                    .HasColumnType("boolean");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CourseId");
+
+                b.ToTable("ModerationSolutions");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.ValueObjects.ModerationSolution", b =>
+            {
+                b.HasOne("CourseMaster.Domain.Entities.Course", "Course")
+                    .WithMany("ModerationSolutions")
+                    .HasForeignKey("CourseId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Course");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Course", b =>
+            {
+                b.Navigation("ModerationSolutions");
             });
 #pragma warning restore 612, 618
     }

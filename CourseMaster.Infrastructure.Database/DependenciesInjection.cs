@@ -18,6 +18,7 @@ namespace CourseMaster.Infrastructure.Database
             });
 
             services.AddScoped<ICoursesRepository, CoursesRepository>();
+            services.AddScoped<IModeratedSolutionsRepository, ModeratedSolutionsRepository>();
 
             return services;
         }

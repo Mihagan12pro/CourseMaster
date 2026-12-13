@@ -1,7 +1,10 @@
 ﻿using CourseMaster.Application.Courses;
+using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Domain.Entities;
 using CourseMaster.Domain.Enums;
+using CourseMaster.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
+using System.Net.NetworkInformation;
 
 namespace CourseMaster.Infrastructure.Database.Courses
 {
@@ -43,33 +46,6 @@ namespace CourseMaster.Infrastructure.Database.Courses
             await _dbContext.SaveChangesAsync(token);
         }
 
-        public async Task ChangeCourseStatusAsync(
-            Guid id, 
-            CourseStatus status,
-            CancellationToken token)
-        {
-            Course course = await _dbContext.Courses.FirstAsync(
-                c => c.Id == id, token);
-
-
-            try
-            {
-                await _semaphore.WaitAsync();
-
-                course.Status = status;
-
-                await _dbContext.SaveChangesAsync(token);
-            }
-            catch
-            {
-                throw;
-            }
-            finally
-            {
-                _semaphore.Release();
-            }
-        }
-
         public async Task<IEnumerable<Course>> GetCoursesAsync(
             int count,
             int offset,
@@ -81,6 +57,18 @@ namespace CourseMaster.Infrastructure.Database.Courses
                 .ToList();
 
             return courses;
+        }
+
+        public async Task ResubmitCourseAsync(
+            Guid id, 
+            CancellationToken token)
+        {
+            Course course = await _dbContext.Courses.FirstAsync(
+                c => c.Id == id && c.Status == CourseStatus.Rejected, token);
+
+            course.Status = CourseStatus.Created;
+
+            await _dbContext.SaveChangesAsync(token);
         }
 
         public CoursesRepository(CourseMasterDbContext dbContext)
