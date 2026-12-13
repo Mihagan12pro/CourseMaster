@@ -24,5 +24,9 @@ namespace CourseMaster.Application.Courses
             int offset,
             CancellationToken token
         );
+
+        Task ResubmitCourseAsync(
+            Guid id,
+            CancellationToken token);
     }
 }

@@ -1,7 +1,7 @@
 ﻿using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Domain.ValueObjects;
 
-namespace CourseMaster.Application.Courses.Handlers
+namespace CourseMaster.Application.Courses
 {
     public interface IModeratedSolutionsRepository
     {

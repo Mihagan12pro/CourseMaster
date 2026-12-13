@@ -6,6 +6,7 @@ using CourseMaster.Application.Courses.Handlers.GetAll;
 using CourseMaster.Application.Courses.Handlers.GetCard;
 using CourseMaster.Application.Courses.Handlers.GetLastModerated;
 using CourseMaster.Application.Courses.Handlers.Moderate;
+using CourseMaster.Application.Courses.Handlers.Resubmit;
 using CourseMaster.Application.Courses.Handlers.Send;
 using CourseMaster.Shared;
 using Microsoft.AspNetCore.Mvc;
@@ -117,6 +118,17 @@ namespace CourseMaster.Controllers
             );
 
             return Ok(result);
+        }
+
+        [HttpPost("moderated/{id}/resubmit")]
+        public async Task<IActionResult> ResubmitCardAsync(
+            [FromServices] ICommandHandler<ResubmitCommand> commandHandler,
+            [FromRoute] Guid id,
+            CancellationToken token)
+        {
+            await commandHandler.HandleAsync(new ResubmitCommand(id), token);
+
+            return Ok();
         }
     }
 }

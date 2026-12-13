@@ -1,5 +1,4 @@
 ﻿using CourseMaster.Application.Courses;
-using CourseMaster.Application.Courses.Handlers;
 using CourseMaster.Infrastructure.Database.Courses;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

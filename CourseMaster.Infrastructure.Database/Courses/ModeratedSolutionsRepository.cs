@@ -1,4 +1,4 @@
-﻿using CourseMaster.Application.Courses.Handlers;
+﻿using CourseMaster.Application.Courses;
 using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Domain.Entities;
 using CourseMaster.Domain.Enums;

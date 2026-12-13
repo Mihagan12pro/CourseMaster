@@ -59,6 +59,18 @@ namespace CourseMaster.Infrastructure.Database.Courses
             return courses;
         }
 
+        public async Task ResubmitCourseAsync(
+            Guid id, 
+            CancellationToken token)
+        {
+            Course course = await _dbContext.Courses.FirstAsync(
+                c => c.Id == id && c.Status == CourseStatus.Rejected, token);
+
+            course.Status = CourseStatus.Created;
+
+            await _dbContext.SaveChangesAsync(token);
+        }
+
         public CoursesRepository(CourseMasterDbContext dbContext)
         {
             _dbContext = dbContext;
