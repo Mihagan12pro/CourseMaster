@@ -62,10 +62,10 @@ namespace CourseMaster
             .AddJwtBearer(options =>
             {
                 var jwtToken = new JwtSymmetric();
-                var jwtSection = builder.Configuration.GetRequiredSection("JwtOptions");
+                var jwtSection = builder.Configuration.GetRequiredSection("JwtSymmetric");
 
                 jwtToken.Issuer = jwtSection.GetRequiredSection("Issuer").Value;
-                jwtToken.ExpirationMinutes = int.Parse(jwtSection.GetRequiredSection("ExpiredMinutes").Value);
+                jwtToken.ExpirationMinutes = int.Parse(jwtSection.GetRequiredSection("ExpirationMinutes").Value);
                 jwtToken.SecretKey = jwtSection.GetRequiredSection("SecretKey").Value;
                 jwtToken.Audience = jwtSection.GetRequiredSection("Audience").Value;
                 options.MapInboundClaims = false;

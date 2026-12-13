@@ -1,5 +1,6 @@
 ﻿using CourseMaster.Application.Auth;
 using CourseMaster.Application.Auth.Contracts;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
@@ -45,6 +46,11 @@ namespace CourseMaster.Infrastructure.Security.Services
             var tokenString = new JsonWebTokenHandler().CreateToken(descriptor);
 
             return tokenString;
+        }
+
+        public JwtService(IOptions<JwtSymmetric> jwtSymmetricOptions)
+        {
+            _jwtSymmetric = jwtSymmetricOptions.Value;
         }
     }
 }
