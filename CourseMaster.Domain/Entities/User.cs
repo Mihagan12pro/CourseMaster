@@ -1,4 +1,5 @@
 ﻿using CourseMaster.Domain.Enums;
+using CourseMaster.Domain.ValueObjects;
 using System.Text.Json.Serialization;
 
 namespace CourseMaster.Domain.Entities
@@ -6,6 +7,8 @@ namespace CourseMaster.Domain.Entities
     public class User
     {
         public Guid Id { get; set; }
+
+        public required Guid SaltId { get; set; }
 
         public required string Login { get; set; }
 
