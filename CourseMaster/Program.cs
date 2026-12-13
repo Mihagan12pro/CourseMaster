@@ -1,5 +1,6 @@
 
 using CourseMaster.Application;
+using CourseMaster.CustomMiddlewares;
 using CourseMaster.Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +21,12 @@ namespace CourseMaster
             builder.Services.AddDatabase(builder.Configuration);
             builder.Services.AddBusinessLogic();
 
+            builder.WebHost.ConfigureKestrel(options =>
+            {
+                options.AddServerHeader = false;
+            });
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -37,8 +44,6 @@ namespace CourseMaster
             }
 
             app.UseAuthorization();
-
-
             app.MapControllers();
 
             app.Run();
