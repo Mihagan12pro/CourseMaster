@@ -8,6 +8,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
+      JwtSymmetric__SecretKey: ${JWT_SYMMETRIC_SECRET_KEY}
       ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
   postgres:
     image: postgres:17

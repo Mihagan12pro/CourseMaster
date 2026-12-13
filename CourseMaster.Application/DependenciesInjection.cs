@@ -4,7 +4,7 @@ namespace CourseMaster.Application
 {
     public static class DependenciesInjection
     {
-        public static IServiceCollection AddBusinessLogic(this IServiceCollection services)
+        public static IServiceCollection AddBusinessServices(this IServiceCollection services)
         {
             services.Scan(scan => scan
                 .FromAssemblyOf<ICommand>()

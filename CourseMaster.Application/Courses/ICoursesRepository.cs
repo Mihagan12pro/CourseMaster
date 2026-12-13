@@ -5,7 +5,10 @@ namespace CourseMaster.Application.Courses
 {
     public interface ICoursesRepository
     {
-        Task<Guid> AddAsync(CancellationToken token);
+        Task<Guid> AddAsync(
+            Guid userId,
+            CancellationToken token
+        );
 
         Task<Course> GetByIdAsync(
             Guid id, 
@@ -27,6 +30,11 @@ namespace CourseMaster.Application.Courses
 
         Task ResubmitCourseAsync(
             Guid id,
+            CancellationToken token);
+
+        Task<bool> CheckCourseHasCoauthorAsync(
+            Guid authorId,
+            Guid courseId,
             CancellationToken token);
     }
 }

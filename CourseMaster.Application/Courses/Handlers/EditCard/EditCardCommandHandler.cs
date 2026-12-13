@@ -1,4 +1,6 @@
-﻿using System;
+﻿using CourseMaster.Application.Extensions;
+using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -8,14 +10,29 @@ namespace CourseMaster.Application.Courses.Handlers.EditCard
         : ICommandHandler<EditCardCommand>
     {
         private readonly ICoursesRepository _coursesRepository;
+        private readonly IHttpContextAccessor _httpContext;
 
         public async Task HandleAsync(
             EditCardCommand command,
             CancellationToken token)
-                => await _coursesRepository.EditCourseCard(command.Id, command.Titie, command.Description, token);
-
-        public EditCardCommandHandler(ICoursesRepository coursesRepository)
         {
+            if (!await _coursesRepository.CheckCourseHasCoauthorAsync(_httpContext.GetUserId(), command.Id, token))
+                throw new Exception("Only author can edit course card!");
+
+            await _coursesRepository.EditCourseCard(
+                command.Id,
+                command.Titie,
+                command.Description, 
+                token
+            );
+        }
+
+        public EditCardCommandHandler(
+            IHttpContextAccessor httpContext,
+            ICoursesRepository coursesRepository)
+        {
+            _httpContext = httpContext;
+
             _coursesRepository = coursesRepository;
         }
     }

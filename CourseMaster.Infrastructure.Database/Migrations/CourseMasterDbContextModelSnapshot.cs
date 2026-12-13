@@ -16,7 +16,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210154125_AddMigrationSolutions";
+    public override string LastMigrationId => "20261213153239_FixAddCourseAuthorsPivotTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -48,6 +48,79 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Courses");
             });
 
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Employee", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<string>("Email")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("FullName")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Email")
+                    .IsUnique();
+
+                b.ToTable("Employees");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Entities.User", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("integer");
+
+                b.Property<string>("HashedPassword")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Login")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Role")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<Guid>("SaltId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("EmployeeId");
+
+                b.HasIndex("Login")
+                    .IsUnique();
+
+                b.ToTable("Users");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Pivots.CourseAuthor", b =>
+            {
+                b.Property<Guid>("AuthorId")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("CourseId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("AuthorId", "CourseId");
+
+                b.HasIndex("CourseId");
+
+                b.ToTable("CourseAuthors");
+            });
+
         modelBuilder.Entity("CourseMaster.Domain.ValueObjects.ModerationSolution", b =>
             {
                 b.Property<Guid>("Id")
@@ -73,6 +146,47 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("ModerationSolutions");
             });
 
+        modelBuilder.Entity("CourseMaster.Domain.ValueObjects.Salt", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Value")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.ToTable("Salts");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Entities.User", b =>
+            {
+                b.HasOne("CourseMaster.Domain.Entities.Employee", "Employee")
+                    .WithMany("Users")
+                    .HasForeignKey("EmployeeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Employee");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Pivots.CourseAuthor", b =>
+            {
+                b.HasOne("CourseMaster.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("AuthorId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("CourseMaster.Domain.Entities.Course", null)
+                    .WithMany()
+                    .HasForeignKey("CourseId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
         modelBuilder.Entity("CourseMaster.Domain.ValueObjects.ModerationSolution", b =>
             {
                 b.HasOne("CourseMaster.Domain.Entities.Course", "Course")
@@ -87,6 +201,11 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("CourseMaster.Domain.Entities.Course", b =>
             {
                 b.Navigation("ModerationSolutions");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Employee", b =>
+            {
+                b.Navigation("Users");
             });
 #pragma warning restore 612, 618
     }
