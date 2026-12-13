@@ -1,6 +1,5 @@
-
 using CourseMaster.Application;
-using CourseMaster.CustomMiddlewares;
+using CourseMaster.Application.Auth;
 using CourseMaster.Infrastructure.Database;
 using CourseMaster.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +21,12 @@ namespace CourseMaster
             builder.Services.AddDatabaseServices(builder.Configuration);
             builder.Services.AddBusinessServices();
             builder.Services.AddSecurityServices();
+
+            builder.Services
+                .AddOptions<JwtOptions>()
+                .BindConfiguration(JwtOptions.SectionName)
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
 
             builder.WebHost.ConfigureKestrel(options =>
             {
