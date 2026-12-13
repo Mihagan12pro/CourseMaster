@@ -16,7 +16,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213125213_AddSalt";
+    public override string LastMigrationId => "20261213130148_FixSaltId";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -133,7 +133,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("CourseMaster.Domain.ValueObjects.Salt", b =>
             {
-                b.Property<Guid>("id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
 
@@ -141,7 +141,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("text");
 
-                b.HasKey("id");
+                b.HasKey("Id");
 
                 b.ToTable("Salts");
             });

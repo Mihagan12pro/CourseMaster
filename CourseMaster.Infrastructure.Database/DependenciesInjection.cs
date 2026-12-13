@@ -1,4 +1,6 @@
-﻿using CourseMaster.Application.Courses;
+﻿using CourseMaster.Application.Auth;
+using CourseMaster.Application.Courses;
+using CourseMaster.Infrastructure.Database.Auth;
 using CourseMaster.Infrastructure.Database.Courses;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -8,7 +10,7 @@ namespace CourseMaster.Infrastructure.Database
 {
     public static class DependenciesInjection
     {
-        public static IServiceCollection AddDatabase(
+        public static IServiceCollection AddDatabaseServices(
             this IServiceCollection services,
            IConfiguration configuration)
         {
@@ -18,6 +20,7 @@ namespace CourseMaster.Infrastructure.Database
             });
 
             services.AddScoped<ICoursesRepository, CoursesRepository>();
+            services.AddScoped<IUsersRepository, UsersRepository>();
             services.AddScoped<IModeratedSolutionsRepository, ModeratedSolutionsRepository>();
 
             return services;

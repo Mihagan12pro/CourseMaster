@@ -18,6 +18,7 @@
     <ProjectReference Include="..\CourseMaster.Application\CourseMaster.Application.csproj" />
     <ProjectReference Include="..\CourseMaster.Domain\CourseMaster.Domain.csproj" />
     <ProjectReference Include="..\CourseMaster.Infrastructure.Database\CourseMaster.Infrastructure.Database.csproj" />
+    <ProjectReference Include="..\CourseMaster.Infrastructure.Security\CourseMaster.Infrastructure.Security.csproj" />
   </ItemGroup>
 
   <ItemGroup>

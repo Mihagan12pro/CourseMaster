@@ -5,7 +5,7 @@
     /// </summary>
     public class Salt
     {
-        public Guid id { get; set; }
+        public Guid Id { get; set; }
 
         public required string Value { get; set; }
     }

@@ -2,6 +2,7 @@
 using CourseMaster.Application;
 using CourseMaster.CustomMiddlewares;
 using CourseMaster.Infrastructure.Database;
+using CourseMaster.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 
 namespace CourseMaster
@@ -18,8 +19,9 @@ namespace CourseMaster
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddSwaggerGen();
 
-            builder.Services.AddDatabase(builder.Configuration);
-            builder.Services.AddBusinessLogic();
+            builder.Services.AddDatabaseServices(builder.Configuration);
+            builder.Services.AddBusinessServices();
+            builder.Services.AddSecurityServices();
 
             builder.WebHost.ConfigureKestrel(options =>
             {
