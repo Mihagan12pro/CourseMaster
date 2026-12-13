@@ -1,8 +1,5 @@
 ﻿using CourseMaster.Application.Auth.Contracts;
 using CourseMaster.Application.Services;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CourseMaster.Application.Auth.Handlers.Login
 {

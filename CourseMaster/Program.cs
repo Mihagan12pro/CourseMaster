@@ -13,10 +13,10 @@ namespace CourseMaster
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
             builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+            builder.Services.AddAuthorization();
+
             builder.Services.AddSwaggerGen();
 
             builder.Services.AddDatabaseServices(builder.Configuration);
@@ -45,7 +45,9 @@ namespace CourseMaster
                 db.Database.Migrate();
             }
 
+            app.UseAuthentication();
             app.UseAuthorization();
+
             app.MapControllers();
 
             app.Run();
