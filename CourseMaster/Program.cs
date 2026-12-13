@@ -23,8 +23,8 @@ namespace CourseMaster
             builder.Services.AddSecurityServices();
 
             builder.Services
-                .AddOptions<JwtOptions>()
-                .BindConfiguration(JwtOptions.SectionName)
+                .AddOptions<JwtSymmetric>()
+                .BindConfiguration(JwtSymmetric.SectionName)
                 .ValidateDataAnnotations()
                 .ValidateOnStart();
 

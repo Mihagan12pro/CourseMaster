@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.25.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\CourseMaster.Application\CourseMaster.Application.csproj" />
   </ItemGroup>
 

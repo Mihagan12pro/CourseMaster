@@ -17,7 +17,7 @@ namespace CourseMaster.Application.Auth.Handlers.Login
                 _securityService.HashSha256(command.Password)//Temporary solutions
             );
 
-            if (!await _repository.CheckUserExistenceAsync(login, token))
+            if (await _repository.GetUserAsync(login, token) == null)
                 throw new Exception("Invalid login or password!");//Temporary solution
 
             return string.Empty;

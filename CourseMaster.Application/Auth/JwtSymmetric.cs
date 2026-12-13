@@ -1,8 +1,8 @@
 ﻿namespace CourseMaster.Application.Auth
 {
-    public class JwtOptions
+    public class JwtSymmetric
     {
-        public const string SectionName = "JwtOptions";
+        public const string SectionName = "JwtSymmetric";
 
         public string SecretKey { get; set; } = null!;
         public string Issuer { get; set; } = null!;

@@ -2,7 +2,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace CourseMaster.Infrastructure.Security
+namespace CourseMaster.Infrastructure.Security.Services
 {
     internal class SecurityService : ISecurityService
     {

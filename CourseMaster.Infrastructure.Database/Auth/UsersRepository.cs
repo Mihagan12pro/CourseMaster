@@ -1,5 +1,6 @@
 ﻿using CourseMaster.Application.Auth;
 using CourseMaster.Application.Auth.Contracts;
+using CourseMaster.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace CourseMaster.Infrastructure.Database.Auth
@@ -8,13 +9,12 @@ namespace CourseMaster.Infrastructure.Database.Auth
     {
         private readonly CourseMasterDbContext _dbContext;
 
-        public async Task<bool> CheckUserExistenceAsync(
+        public async Task<User> GetUserAsync(
             LoginDto login,
             CancellationToken token)
                 => await _dbContext.Users.FirstOrDefaultAsync(
                     u => u.Login == login.Login &&
-                        u.HashedPassword == login.Password, token)
-                            != null;
+                        u.HashedPassword == login.Password, token);
 
         public UsersRepository(CourseMasterDbContext dbContext)
         {
