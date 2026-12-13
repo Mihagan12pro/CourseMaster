@@ -16,7 +16,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213130148_FixSaltId";
+    public override string LastMigrationId => "20261213153239_FixAddCourseAuthorsPivotTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -106,6 +106,21 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Users");
             });
 
+        modelBuilder.Entity("CourseMaster.Domain.Pivots.CourseAuthor", b =>
+            {
+                b.Property<Guid>("AuthorId")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("CourseId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("AuthorId", "CourseId");
+
+                b.HasIndex("CourseId");
+
+                b.ToTable("CourseAuthors");
+            });
+
         modelBuilder.Entity("CourseMaster.Domain.ValueObjects.ModerationSolution", b =>
             {
                 b.Property<Guid>("Id")
@@ -155,6 +170,21 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Employee");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Pivots.CourseAuthor", b =>
+            {
+                b.HasOne("CourseMaster.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("AuthorId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("CourseMaster.Domain.Entities.Course", null)
+                    .WithMany()
+                    .HasForeignKey("CourseId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("CourseMaster.Domain.ValueObjects.ModerationSolution", b =>

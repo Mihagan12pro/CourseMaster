@@ -1,10 +1,8 @@
 ﻿using CourseMaster.Application.Courses;
-using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Domain.Entities;
 using CourseMaster.Domain.Enums;
-using CourseMaster.Domain.ValueObjects;
+using CourseMaster.Domain.Pivots;
 using Microsoft.EntityFrameworkCore;
-using System.Net.NetworkInformation;
 
 namespace CourseMaster.Infrastructure.Database.Courses
 {
@@ -13,14 +11,28 @@ namespace CourseMaster.Infrastructure.Database.Courses
         private readonly CourseMasterDbContext _dbContext;
         private readonly SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
-        public async Task<Guid> AddAsync(CancellationToken token)
+        public async Task<Guid> AddAsync(Guid userId, CancellationToken token)
         {
+            User author = await _dbContext.Users.FirstAsync(
+                u => u.Id == userId, 
+                token
+            );
+
             Course course = new Course
             {
+                Id = Guid.NewGuid(),
                 Status = CourseStatus.Created
             };
 
+            CourseAuthor courseAuthor = new CourseAuthor
+            {
+                AuthorId = author.Id,
+                CourseId = course.Id
+            };
+
             await _dbContext.Courses.AddAsync(course, token);
+            await _dbContext.CourseAuthors.AddAsync(courseAuthor, token);
+
             await _dbContext.SaveChangesAsync(token);
 
             return course.Id;
@@ -69,6 +81,19 @@ namespace CourseMaster.Infrastructure.Database.Courses
             course.Status = CourseStatus.Created;
 
             await _dbContext.SaveChangesAsync(token);
+        }
+
+        public async Task<bool> CheckCourseHasCoauthorAsync(
+            Guid authorId, 
+            Guid courseId, 
+            CancellationToken token)
+        {
+            var author = await _dbContext.CourseAuthors.FirstOrDefaultAsync(
+                ca => ca.CourseId == courseId &&
+                    ca.AuthorId == authorId
+            );
+
+            return author != null;
         }
 
         public CoursesRepository(CourseMasterDbContext dbContext)

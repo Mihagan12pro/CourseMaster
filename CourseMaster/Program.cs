@@ -19,6 +19,7 @@ namespace CourseMaster
             builder.Services.AddControllers();
 
             builder.Services.AddAuthorization();
+            builder.Services.AddHttpContextAccessor();
 
             builder.Services.AddSwaggerGen(options => 
             {

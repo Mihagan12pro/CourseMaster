@@ -1,4 +1,5 @@
 ﻿using CourseMaster.Domain.Entities;
+using CourseMaster.Domain.Pivots;
 using CourseMaster.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,6 +8,8 @@ namespace CourseMaster.Infrastructure.Database
     public class CourseMasterDbContext : DbContext
     {
         public DbSet<Course> Courses { get; set; }
+
+        public DbSet<CourseAuthor> CourseAuthors { get; set; }
 
         public DbSet<ModerationSolution> ModerationSolutions { get; set; }
 
@@ -42,6 +45,18 @@ namespace CourseMaster.Infrastructure.Database
                 .HasOne(u => u.Employee)
                 .WithMany(e => e.Users)
                 .HasForeignKey(e => e.EmployeeId);
+
+            modelBuilder.Entity<CourseAuthor>()
+                .HasKey(ca => new { ca.AuthorId, ca.CourseId });
+            modelBuilder.Entity<CourseAuthor>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(ca => ca.AuthorId);
+
+            modelBuilder.Entity<CourseAuthor>()
+                .HasOne<Course>()
+                .WithMany()
+                .HasForeignKey(ca => ca.CourseId);
         }
 
         public CourseMasterDbContext(DbContextOptions<CourseMasterDbContext> options)
