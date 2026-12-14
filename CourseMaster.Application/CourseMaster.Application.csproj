@@ -16,4 +16,8 @@
     <ProjectReference Include="..\CourseMaster.Shared\CourseMaster.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Courses\Handlers\AddFile\" />
+  </ItemGroup>
+
 </Project>

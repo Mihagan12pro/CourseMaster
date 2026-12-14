@@ -1,4 +1,4 @@
-﻿using CourseMaster.Domain.Entities;
+﻿using CourseMaster.Domain.Entities.Education;
 using System.Text.Json.Serialization;
 
 namespace CourseMaster.Domain.ValueObjects

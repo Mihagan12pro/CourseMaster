@@ -29,26 +29,45 @@ namespace CourseMaster.Shared.AspNet.Services.Files
             if (fileForm.Length > 50 * 1024 * 1024)
                 throw new Exception("The input file size must not exceed 50 MB!");
 
-            if (fileForm.FileName.Contains("__"))
-                throw new Exception("The input file name must not contain '__'!");
-
             string path = Path.Combine(
                 Directory.GetParent(Assembly.GetExecutingAssembly().Location)
                     .Parent
                     .Parent
                     .Parent
                     .Parent
-                    .FullName, 
-                "static",
-                string.Format("{0}__{1}.{2}", fileForm.Name, Guid.NewGuid(), extension
-            ));
+                    .FullName,
+                "static");
 
-            using (var fileStream = new FileStream(path, FileMode.Create))
+            string fileName = string.Format(
+                    "{0}.{1}",
+                    fileForm.FileName,
+                    extension
+            );
+
+            string filePath = Path.Combine(
+                path,
+                fileName
+            );
+
+            if (File.Exists(filePath))
+            {
+                DirectoryInfo guidDirectory = new DirectoryInfo(
+                    Path.Combine(path, Guid.NewGuid().ToString())
+                );
+                guidDirectory.Create();
+
+                filePath = Path.Combine(
+                    guidDirectory.FullName,
+                    fileName
+                );
+            }
+
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
             {
                 await fileForm.CopyToAsync(fileStream);
             }
 
-            return path;
+            return filePath;
         }
 
         public FilesService(IFileFormatInspector inspector)

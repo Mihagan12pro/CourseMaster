@@ -1,5 +1,6 @@
 ﻿using CourseMaster.Application.Courses;
-using CourseMaster.Domain.Entities;
+using CourseMaster.Domain.Entities.Education;
+using CourseMaster.Domain.Entities.Human;
 using CourseMaster.Domain.Enums;
 using CourseMaster.Domain.Pivots;
 using Microsoft.EntityFrameworkCore;

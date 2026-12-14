@@ -1,5 +1,5 @@
 ﻿using CourseMaster.Application.Auth.Contracts;
-using CourseMaster.Domain.Entities;
+using CourseMaster.Domain.Entities.Human;
 
 namespace CourseMaster.Application.Auth
 {

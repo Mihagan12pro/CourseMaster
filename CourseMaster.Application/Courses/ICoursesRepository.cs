@@ -1,5 +1,5 @@
 ﻿using CourseMaster.Application.Courses.Handlers.Moderate;
-using CourseMaster.Domain.Entities;
+using CourseMaster.Domain.Entities.Education;
 
 namespace CourseMaster.Application.Courses
 {
