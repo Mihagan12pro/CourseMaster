@@ -9,7 +9,7 @@ namespace CourseMaster.Infrastructure.Database
     public class CourseMasterDbContext : DbContext
     {
         public DbSet<Course> Courses { get; set; }
-        public DbSet<CourseFile> CourseFiles { get; set; }
+        public DbSet<CourseFile> CoursesFiles { get; set; }
 
         public DbSet<CourseAuthor> CourseAuthors { get; set; }
 
@@ -63,6 +63,13 @@ namespace CourseMaster.Infrastructure.Database
                 .HasOne(cf => cf.Course)
                 .WithMany(c => c.CourseFiles)
                 .HasForeignKey(cf => cf.CourseId);
+            modelBuilder.Entity<CourseFile>()
+                .HasOne(cf => cf.Adder)
+                .WithMany(c => c.Files)
+                .HasForeignKey(cf => cf.AdderId);
+            modelBuilder.Entity<CourseFile>()
+                .Property(p => p.Status)
+                .HasConversion<string>();
         }
 
         public CourseMasterDbContext(DbContextOptions<CourseMasterDbContext> options)

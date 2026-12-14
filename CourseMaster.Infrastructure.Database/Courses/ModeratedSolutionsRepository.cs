@@ -70,7 +70,7 @@ namespace CourseMaster.Infrastructure.Database.Courses
             CancellationToken token)
         {
             var course = await _dbContext.Courses.FirstAsync(
-                c => c.Id == id && c.Status == CourseStatus.Created);
+                c => c.Id == id && c.Status == CourseStatus.Draft);
 
             course.Status = CourseStatus.Moderating;
             await _dbContext.SaveChangesAsync(token);

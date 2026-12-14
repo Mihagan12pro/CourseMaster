@@ -16,6 +16,14 @@ namespace CourseMaster.Infrastructure.Database.Auth
                     u => u.Login == login.Login &&
                         u.HashedPassword == login.Password, token);
 
+        public async Task<User> GetUserAsync(
+            Guid id, 
+            CancellationToken token)
+                => await _dbContext.Users.FirstOrDefaultAsync(
+                       u => u.Id == id, 
+                       token
+                   );
+
         public UsersRepository(CourseMasterDbContext dbContext)
         {
             _dbContext = dbContext;

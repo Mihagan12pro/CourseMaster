@@ -16,7 +16,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214100102_AddCourseFiles";
+    public override string LastMigrationId => "20261214111019_AddFileAdderId";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -54,6 +54,9 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
 
+                b.Property<Guid>("AdderId")
+                    .HasColumnType("uuid");
+
                 b.Property<Guid>("CourseId")
                     .HasColumnType("uuid");
 
@@ -65,11 +68,17 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("text");
 
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasColumnType("text");
+
                 b.HasKey("Id");
+
+                b.HasIndex("AdderId");
 
                 b.HasIndex("CourseId");
 
-                b.ToTable("CourseFiles");
+                b.ToTable("CoursesFiles");
             });
 
         modelBuilder.Entity("CourseMaster.Domain.Entities.Human.Employee", b =>
@@ -187,11 +196,19 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("CourseMaster.Domain.Entities.Education.CourseFile", b =>
             {
+                b.HasOne("CourseMaster.Domain.Entities.Human.User", "Adder")
+                    .WithMany("Files")
+                    .HasForeignKey("AdderId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
                 b.HasOne("CourseMaster.Domain.Entities.Education.Course", "Course")
                     .WithMany("CourseFiles")
                     .HasForeignKey("CourseId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+
+                b.Navigation("Adder");
 
                 b.Navigation("Course");
             });
@@ -243,6 +260,11 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("CourseMaster.Domain.Entities.Human.Employee", b =>
             {
                 b.Navigation("Users");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Human.User", b =>
+            {
+                b.Navigation("Files");
             });
 #pragma warning restore 612, 618
     }

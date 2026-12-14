@@ -6,7 +6,13 @@ namespace CourseMaster.Application.Auth
     public interface IUsersRepository
     {
         Task<User> GetUserAsync(
+            Guid id,
+            CancellationToken token
+        );
+
+        Task<User> GetUserAsync(
             LoginDto login, 
-            CancellationToken token);
+            CancellationToken token
+        );
     }
 }

@@ -3,6 +3,7 @@ using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Entities.Human;
 using CourseMaster.Domain.Enums;
 using CourseMaster.Domain.Pivots;
+using CourseMaster.Shared;
 using Microsoft.EntityFrameworkCore;
 
 namespace CourseMaster.Infrastructure.Database.Courses
@@ -22,7 +23,7 @@ namespace CourseMaster.Infrastructure.Database.Courses
             Course course = new Course
             {
                 Id = Guid.NewGuid(),
-                Status = CourseStatus.Created
+                Status = CourseStatus.Draft
             };
 
             CourseAuthor courseAuthor = new CourseAuthor
@@ -62,15 +63,9 @@ namespace CourseMaster.Infrastructure.Database.Courses
         public async Task<IEnumerable<Course>> GetCoursesAsync(
             int count,
             int offset,
+            Filters<Course> filters,
             CancellationToken token)
-        {
-            var courses = _dbContext.Courses
-                .Skip(offset)
-                .Take(count)
-                .ToList();
-
-            return courses;
-        }
+                => await filters.ApplyFilters(_dbContext.Courses).ToListAsync(token);
 
         public async Task ResubmitCourseAsync(
             Guid id, 
@@ -79,7 +74,7 @@ namespace CourseMaster.Infrastructure.Database.Courses
             Course course = await _dbContext.Courses.FirstAsync(
                 c => c.Id == id && c.Status == CourseStatus.Rejected, token);
 
-            course.Status = CourseStatus.Created;
+            course.Status = CourseStatus.Draft;
 
             await _dbContext.SaveChangesAsync(token);
         }

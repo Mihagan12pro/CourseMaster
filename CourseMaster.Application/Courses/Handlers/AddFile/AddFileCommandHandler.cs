@@ -1,0 +1,62 @@
+﻿using CourseMaster.Application.Courses.Contracts;
+using CourseMaster.Application.Extensions;
+using CourseMaster.Domain.Entities.Education;
+using CourseMaster.Domain.Enums;
+using Microsoft.AspNetCore.Http;
+
+namespace CourseMaster.Application.Courses.Handlers.AddFile
+{
+    internal class AddFileCommandHandler
+        : ICommandHandler<AddFileCommand, Guid>
+    {
+        private readonly IHttpContextAccessor _httpContext;
+        private readonly ICoursesRepository _coursesRepository;
+        private readonly ICourseFilesRepository _courseFilesRepository;
+
+        public async Task<Guid> HandleAsync(
+            AddFileCommand command, 
+            CancellationToken token)
+        {
+            Course course = await _coursesRepository.GetByIdAsync(
+                command.CourseId, 
+                token
+            );
+
+            CourseFileStatus status = CourseFileStatus.AcceptedByAuthor;
+
+            if (course.Status != CourseStatus.Draft || course.Status != CourseStatus.Published)
+                throw new Exception("This course is not avaliable for editing!");
+
+            bool isCoauthor = await _coursesRepository.CheckCourseHasCoauthorAsync(
+                _httpContext.GetUserId(), 
+                command.CourseId, 
+                token);
+
+            if (!isCoauthor && course.Status != CourseStatus.Published)
+                throw new Exception("This course is not avaliable for editing!");
+
+            NewCourseFileDto newCourseFile = new NewCourseFileDto(
+                _httpContext.GetUserId(), 
+                command.CourseId, 
+                command.FileName, 
+                command.Path
+            );
+
+            return await _courseFilesRepository.AddAsync(
+                newCourseFile, 
+                token
+            );
+        }
+
+        public AddFileCommandHandler(
+            IHttpContextAccessor httpContext,
+            ICoursesRepository coursesRepository,
+            ICourseFilesRepository courseFilesRepository)
+        {
+            _httpContext = httpContext;
+
+            _courseFilesRepository = courseFilesRepository;
+            _coursesRepository = coursesRepository;
+        }
+    }
+}
