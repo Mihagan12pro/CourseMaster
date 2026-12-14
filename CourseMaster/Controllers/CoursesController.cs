@@ -9,6 +9,7 @@ using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Application.Courses.Handlers.Resubmit;
 using CourseMaster.Application.Courses.Handlers.Send;
 using CourseMaster.Shared;
+using CourseMaster.Shared.AspNet.Services.Files;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -137,6 +138,23 @@ namespace CourseMaster.Controllers
             CancellationToken token)
         {
             await commandHandler.HandleAsync(new ResubmitCommand(id), token);
+
+            return Ok();
+        }
+
+        [Authorize(Roles = "Teacher")]
+        [HttpPost("{id}/files/upload")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> AddFilesAsync(
+            [FromServices] IFilesService service,
+            [FromRoute] Guid id,
+            IFormFile file,
+            CancellationToken token)
+        {
+            string path = await service.SaveAsync(
+                file, 
+                token
+            );
 
             return Ok();
         }

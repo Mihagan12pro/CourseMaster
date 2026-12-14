@@ -2,6 +2,8 @@ using CourseMaster.Application;
 using CourseMaster.Application.Auth;
 using CourseMaster.Infrastructure.Database;
 using CourseMaster.Infrastructure.Security;
+using CourseMaster.Shared.AspNet;
+using FileSignatures;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -46,8 +48,13 @@ namespace CourseMaster
             });
 
             builder.Services.AddDatabaseServices(builder.Configuration);
+            builder.Services.AddAspNetServices();
             builder.Services.AddBusinessServices();
             builder.Services.AddSecurityServices();
+
+            builder.Services.AddSingleton<IFileFormatInspector>(
+                new FileFormatInspector()
+            );
 
             builder.Services
                 .AddOptions<JwtSymmetric>()
