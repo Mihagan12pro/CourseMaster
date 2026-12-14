@@ -194,8 +194,8 @@ namespace CourseMaster.Controllers
             return Created($"{Request.Path.Value.Replace("upload", "")}/{fileId}", fileId);
         }
 
-        [HttpGet("{id}/files")]
         [Authorize(Roles = "Teacher, Admin")]
+        [HttpGet("{id}/files")]
         public async Task<IActionResult> GetCourseFiles(
             [FromQuery] int page,
             [FromQuery] int pageSize,

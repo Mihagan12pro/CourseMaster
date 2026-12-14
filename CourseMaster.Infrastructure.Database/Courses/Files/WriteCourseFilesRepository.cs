@@ -2,7 +2,6 @@
 using CourseMaster.Application.Courses.Repositories.Files;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
-using CourseMaster.Shared;
 using Microsoft.EntityFrameworkCore;
 
 namespace CourseMaster.Infrastructure.Database.Courses.Files
@@ -30,13 +29,27 @@ namespace CourseMaster.Infrastructure.Database.Courses.Files
 
                 Path = newCourseFile.Path,
 
-                Status = CourseFileStatus.Draft
+                Status = newCourseFile.Status
             };
 
             await _dbContext.CoursesFiles.AddAsync(courseFile, token);
             await _dbContext.SaveChangesAsync(token);
 
             return courseFile.Id;
+        }
+
+        public async Task ChangeStatusAsync(
+            Guid courseId,
+            CourseFileStatus oldStatus,
+            CourseFileStatus newStatus,
+            CancellationToken token)
+        {
+            var courses = _dbContext.CoursesFiles
+                .Where(cf => cf.CourseId == courseId && cf.Status == oldStatus);
+            foreach(var course in courses )
+                course.Status = newStatus;
+
+            await _dbContext.SaveChangesAsync(token);
         }
 
         public WriteCourseFilesRepository(CourseMasterDbContext dbContext)

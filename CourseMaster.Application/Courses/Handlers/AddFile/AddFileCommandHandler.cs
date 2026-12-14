@@ -24,7 +24,7 @@ namespace CourseMaster.Application.Courses.Handlers.AddFile
                 token
             );
 
-            CourseFileStatus status = CourseFileStatus.AcceptedByAuthor;
+            CourseFileStatus status = CourseFileStatus.Draft;
 
             if (course.Status != CourseStatus.Draft && course.Status != CourseStatus.Published)
                 throw new Exception("This course is not avaliable for editing!");
@@ -34,12 +34,17 @@ namespace CourseMaster.Application.Courses.Handlers.AddFile
                 command.CourseId, 
                 token);
 
-            if (!isCoauthor && course.Status != CourseStatus.Published)
-                throw new Exception("This course is not avaliable for editing!");
+            if (!isCoauthor)
+                throw new Exception("This user has no rights for editing this course!");
+            else
+                status = CourseFileStatus.AcceptedByAuthor;
+
+
 
             NewCourseFileDto newCourseFile = new NewCourseFileDto(
-                _httpContext.GetUserId(), 
+                _httpContext.GetUserId(),
                 command.CourseId, 
+                status,
                 command.FileName, 
                 command.Path
             );

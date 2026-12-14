@@ -1,4 +1,5 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
+using CourseMaster.Domain.Enums;
 
 namespace CourseMaster.Application.Courses.Repositories.Files
 {
@@ -8,5 +9,11 @@ namespace CourseMaster.Application.Courses.Repositories.Files
             NewCourseFileDto newCourseFile,
             CancellationToken token
         );
+
+        Task ChangeStatusAsync(
+            Guid courseId, 
+            CourseFileStatus oldStatus,
+            CourseFileStatus newStatus,
+            CancellationToken token);
     }
 }
