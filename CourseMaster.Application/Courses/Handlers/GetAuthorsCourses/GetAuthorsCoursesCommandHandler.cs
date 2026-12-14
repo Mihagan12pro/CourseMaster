@@ -1,4 +1,5 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
+using CourseMaster.Application.Courses.Repositories;
 using CourseMaster.Application.Extensions;
 using Microsoft.AspNetCore.Http;
 

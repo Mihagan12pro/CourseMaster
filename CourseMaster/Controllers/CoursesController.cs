@@ -6,7 +6,9 @@ using CourseMaster.Application.Courses.Handlers.EditCard;
 using CourseMaster.Application.Courses.Handlers.GetAll;
 using CourseMaster.Application.Courses.Handlers.GetAuthorsCourses;
 using CourseMaster.Application.Courses.Handlers.GetCard;
+using CourseMaster.Application.Courses.Handlers.GetFilesByCourse;
 using CourseMaster.Application.Courses.Handlers.GetLastModerated;
+using CourseMaster.Application.Courses.Handlers.GetPending;
 using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Application.Courses.Handlers.Resubmit;
 using CourseMaster.Application.Courses.Handlers.Send;
@@ -34,7 +36,7 @@ namespace CourseMaster.Controllers
         }
 
         [Authorize(Roles = "Admin,Teacher")]
-        [HttpGet("all")]
+        [HttpGet("published")]
         public async Task<IActionResult> GetAllAsync(
             [FromQuery] int page,
             [FromQuery] int pageSize,
@@ -48,6 +50,27 @@ namespace CourseMaster.Controllers
 
             var courses = await commandHandler.HandleAsync(
                 new GetAllCommand(pagination),
+                token
+            );
+
+            return Ok(courses);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("pending")]
+        public async Task<IActionResult> GetPendingAsync(
+            [FromQuery] int page,
+            [FromQuery] int pageSize,
+            [FromServices] ICommandHandler<GetPendingCoursesCommand, PaginatedCourcesDto> commandHandler,
+            CancellationToken token)
+        {
+            Pagination pagination = new Pagination(
+                page,
+                pageSize
+            );
+
+            var courses = await commandHandler.HandleAsync(
+                new GetPendingCoursesCommand(pagination),
                 token
             );
 
@@ -169,6 +192,22 @@ namespace CourseMaster.Controllers
             );
 
             return Created($"{Request.Path.Value.Replace("upload", "")}/{fileId}", fileId);
+        }
+
+        [HttpGet("{id}/files")]
+        [Authorize(Roles = "Teacher, Admin")]
+        public async Task<IActionResult> GetCourseFiles(
+            [FromQuery] int page,
+            [FromQuery] int pageSize,
+            [FromRoute] Guid id,
+            [FromServices] ICommandHandler<GetFilesByCourseCommand, PaginatedCourseFilesDto> commandHandler,
+            CancellationToken token)
+        {
+            var result = await commandHandler.HandleAsync(
+                    new GetFilesByCourseCommand(id, new Pagination(page, pageSize)),
+                    token);
+
+            return Ok(result);
         }
 
         [Authorize(Roles = "Teacher")]

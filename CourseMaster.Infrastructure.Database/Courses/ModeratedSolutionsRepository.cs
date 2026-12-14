@@ -1,5 +1,5 @@
-﻿using CourseMaster.Application.Courses;
-using CourseMaster.Application.Courses.Handlers.Moderate;
+﻿using CourseMaster.Application.Courses.Handlers.Moderate;
+using CourseMaster.Application.Courses.Repositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
 using CourseMaster.Domain.ValueObjects;
@@ -26,7 +26,7 @@ namespace CourseMaster.Infrastructure.Database.Courses
         {
             Course course = await _dbContext.Courses.FirstAsync(
                 c => c.Id == command.Id &&
-                c.Status == CourseStatus.Moderating);
+                c.Status == CourseStatus.Pending);
             try
             {
                 await _semaphore.WaitAsync();
@@ -72,7 +72,7 @@ namespace CourseMaster.Infrastructure.Database.Courses
             var course = await _dbContext.Courses.FirstAsync(
                 c => c.Id == id && c.Status == CourseStatus.Draft);
 
-            course.Status = CourseStatus.Moderating;
+            course.Status = CourseStatus.Pending;
             await _dbContext.SaveChangesAsync(token);
         }
 

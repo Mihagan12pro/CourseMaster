@@ -7,7 +7,7 @@ namespace CourseMaster.Domain.Enums
     {
         Draft,
 
-        Moderating,
+        Pending,
 
         Rejected,
 

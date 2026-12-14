@@ -1,7 +1,7 @@
 ﻿using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Shared;
 
-namespace CourseMaster.Application.Courses
+namespace CourseMaster.Application.Courses.Repositories
 {
     public interface ICoursesRepository
     {

@@ -1,4 +1,4 @@
-﻿using CourseMaster.Application.Courses;
+﻿using CourseMaster.Application.Courses.Repositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Entities.Human;
 using CourseMaster.Domain.Enums;

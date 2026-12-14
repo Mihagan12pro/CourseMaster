@@ -1,11 +1,14 @@
 ﻿using CourseMaster.Application.Auth;
 using CourseMaster.Application.Courses.Contracts;
+using CourseMaster.Application.Courses.Repositories;
+using CourseMaster.Application.Courses.Repositories.Files;
 using CourseMaster.Application.Extensions;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Entities.Human;
 using CourseMaster.Domain.Enums;
 using CourseMaster.Shared;
 using Microsoft.AspNetCore.Http;
+using static System.Net.WebRequestMethods;
 
 namespace CourseMaster.Application.Courses.Handlers.GetAll
 {
@@ -20,24 +23,10 @@ namespace CourseMaster.Application.Courses.Handlers.GetAll
             CancellationToken token)
         {
             Filters<Course> filters = new Filters<Course>();
-            User user = await _usersRepository.GetUserAsync(
-                _httpContext.GetUserId(),
-                token
-            );
 
-            if (user.Role == Roles.Admin)
-            {
-                filters.Add(
-                    (c => c.Status == CourseStatus.Moderating ||
-                        c.Status == CourseStatus.Published)
-                );
-            }
-            else
-            {
-                filters.Add( c =>
-                        c.Status == CourseStatus.Published
-                );
-            }
+            filters.Add(c =>
+                            c.Status == CourseStatus.Published
+                        );
 
 
             var courses = await _coursesRepository.GetCoursesAsync(

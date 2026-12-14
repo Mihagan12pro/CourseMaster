@@ -1,4 +1,5 @@
-﻿using CourseMaster.Application.Extensions;
+﻿using CourseMaster.Application.Courses.Repositories;
+using CourseMaster.Application.Extensions;
 using CourseMaster.Domain.Enums;
 using Microsoft.AspNetCore.Http;
 

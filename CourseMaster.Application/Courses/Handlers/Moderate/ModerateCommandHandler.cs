@@ -1,4 +1,6 @@
-﻿namespace CourseMaster.Application.Courses.Handlers.Moderate
+﻿using CourseMaster.Application.Courses.Repositories;
+
+namespace CourseMaster.Application.Courses.Handlers.Moderate
 {
     internal class ModerateCommandHandler : ICommandHandler<ModerateCommand>
     {

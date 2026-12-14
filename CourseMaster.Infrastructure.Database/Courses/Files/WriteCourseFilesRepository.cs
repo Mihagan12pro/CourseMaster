@@ -1,12 +1,13 @@
-﻿using CourseMaster.Application.Courses;
-using CourseMaster.Application.Courses.Contracts;
+﻿using CourseMaster.Application.Courses.Contracts;
+using CourseMaster.Application.Courses.Repositories.Files;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
+using CourseMaster.Shared;
 using Microsoft.EntityFrameworkCore;
 
-namespace CourseMaster.Infrastructure.Database.Courses
+namespace CourseMaster.Infrastructure.Database.Courses.Files
 {
-    internal class CourseFilesRepository : ICourseFilesRepository
+    internal class WriteCourseFilesRepository : IWriteCourseFilesRepository
     {
         private readonly CourseMasterDbContext _dbContext;
 
@@ -38,7 +39,7 @@ namespace CourseMaster.Infrastructure.Database.Courses
             return courseFile.Id;
         }
 
-        public CourseFilesRepository(CourseMasterDbContext dbContext)
+        public WriteCourseFilesRepository(CourseMasterDbContext dbContext)
         {
             _dbContext = dbContext;
         }

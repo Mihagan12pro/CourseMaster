@@ -1,8 +1,8 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
 
-namespace CourseMaster.Application.Courses
+namespace CourseMaster.Application.Courses.Repositories.Files
 {
-    public interface ICourseFilesRepository
+    public interface IWriteCourseFilesRepository
     {
         Task<Guid> AddAsync(
             NewCourseFileDto newCourseFile,

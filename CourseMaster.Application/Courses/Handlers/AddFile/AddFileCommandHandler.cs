@@ -1,4 +1,6 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
+using CourseMaster.Application.Courses.Repositories;
+using CourseMaster.Application.Courses.Repositories.Files;
 using CourseMaster.Application.Extensions;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
@@ -11,7 +13,7 @@ namespace CourseMaster.Application.Courses.Handlers.AddFile
     {
         private readonly IHttpContextAccessor _httpContext;
         private readonly ICoursesRepository _coursesRepository;
-        private readonly ICourseFilesRepository _courseFilesRepository;
+        private readonly IWriteCourseFilesRepository _courseFilesRepository;
 
         public async Task<Guid> HandleAsync(
             AddFileCommand command, 
@@ -51,7 +53,7 @@ namespace CourseMaster.Application.Courses.Handlers.AddFile
         public AddFileCommandHandler(
             IHttpContextAccessor httpContext,
             ICoursesRepository coursesRepository,
-            ICourseFilesRepository courseFilesRepository)
+            IWriteCourseFilesRepository courseFilesRepository)
         {
             _httpContext = httpContext;
 
