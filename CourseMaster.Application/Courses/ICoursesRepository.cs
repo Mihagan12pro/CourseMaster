@@ -1,5 +1,4 @@
-﻿using CourseMaster.Application.Courses.Handlers.Moderate;
-using CourseMaster.Domain.Entities.Education;
+﻿using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Shared;
 
 namespace CourseMaster.Application.Courses
@@ -27,6 +26,13 @@ namespace CourseMaster.Application.Courses
             int count,
             int offset,
             Filters<Course> filters,
+            CancellationToken token
+        );
+
+        Task<IEnumerable<Course>> GetAuthorCoursesAsync(
+            Guid authorId,
+            int count,
+            int offset,
             CancellationToken token
         );
 

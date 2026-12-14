@@ -65,7 +65,10 @@ namespace CourseMaster.Infrastructure.Database.Courses
             int offset,
             Filters<Course> filters,
             CancellationToken token)
-                => await filters.ApplyFilters(_dbContext.Courses).ToListAsync(token);
+                => await filters.ApplyFilters(_dbContext.Courses)
+                    .Skip(offset)
+                    .Take(count)
+                    .ToListAsync(token);
 
         public async Task ResubmitCourseAsync(
             Guid id, 
@@ -92,6 +95,21 @@ namespace CourseMaster.Infrastructure.Database.Courses
             return author != null;
         }
 
+        public async Task<IEnumerable<Course>> GetAuthorCoursesAsync(
+            Guid authorId,
+            int count,
+            int offset,
+            CancellationToken token)
+                => await _dbContext.Courses
+                    .Join(_dbContext.CourseAuthors,
+                        c => c.Id,
+                        ca => ca.CourseId,
+                        (c, ca) => new { c, ca })
+                    .Where(x => x.ca.AuthorId == authorId)
+                    .Select(x => x.c)
+                    .Skip(offset)
+                    .Take(count)
+                    .ToListAsync(token);
         public CoursesRepository(CourseMasterDbContext dbContext)
         {
             _dbContext = dbContext;

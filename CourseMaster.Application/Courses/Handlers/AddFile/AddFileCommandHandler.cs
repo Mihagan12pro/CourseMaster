@@ -24,7 +24,7 @@ namespace CourseMaster.Application.Courses.Handlers.AddFile
 
             CourseFileStatus status = CourseFileStatus.AcceptedByAuthor;
 
-            if (course.Status != CourseStatus.Draft || course.Status != CourseStatus.Published)
+            if (course.Status != CourseStatus.Draft && course.Status != CourseStatus.Published)
                 throw new Exception("This course is not avaliable for editing!");
 
             bool isCoauthor = await _coursesRepository.CheckCourseHasCoauthorAsync(

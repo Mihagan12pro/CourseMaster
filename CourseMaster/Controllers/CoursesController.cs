@@ -1,8 +1,10 @@
 ﻿using CourseMaster.Application;
 using CourseMaster.Application.Courses.Contracts;
+using CourseMaster.Application.Courses.Handlers.AddFile;
 using CourseMaster.Application.Courses.Handlers.Create;
 using CourseMaster.Application.Courses.Handlers.EditCard;
 using CourseMaster.Application.Courses.Handlers.GetAll;
+using CourseMaster.Application.Courses.Handlers.GetAuthorsCourses;
 using CourseMaster.Application.Courses.Handlers.GetCard;
 using CourseMaster.Application.Courses.Handlers.GetLastModerated;
 using CourseMaster.Application.Courses.Handlers.Moderate;
@@ -146,6 +148,7 @@ namespace CourseMaster.Controllers
         [HttpPost("{id}/files/upload")]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> AddFilesAsync(
+            [FromServices] ICommandHandler<AddFileCommand, Guid> commandHandler,
             [FromServices] IFilesService service,
             [FromRoute] Guid id,
             IFormFile file,
@@ -156,7 +159,37 @@ namespace CourseMaster.Controllers
                 token
             );
 
-            return Ok();
+            Guid fileId = await commandHandler.HandleAsync(
+                new AddFileCommand(
+                    id,
+                    path, 
+                    file.FileName
+                ), 
+                token
+            );
+
+            return Created($"{Request.Path.Value.Replace("upload", "")}/{fileId}", fileId);
+        }
+
+        [Authorize(Roles = "Teacher")]
+        [HttpGet("your")]
+        public async Task<IActionResult> GetAuthorsCoursesAsync(
+            [FromQuery] int page,
+            [FromQuery] int pageSize,
+            [FromServices] ICommandHandler<GetAuthorsCoursesCommand, PaginatedCourcesDto> commandHandler,
+            CancellationToken token)
+        {
+            Pagination pagination = new Pagination(
+                page,
+                pageSize
+            );
+
+            var courses = await commandHandler.HandleAsync(
+                new GetAuthorsCoursesCommand(pagination),
+                token
+            );
+
+            return Ok(courses);
         }
     }
 }
