@@ -1,5 +1,5 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
-using CourseMaster.Application.Courses.Repositories.Files;
+using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
 using Microsoft.EntityFrameworkCore;

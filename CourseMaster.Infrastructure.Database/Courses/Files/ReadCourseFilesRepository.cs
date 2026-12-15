@@ -1,4 +1,4 @@
-﻿using CourseMaster.Application.Courses.Repositories.Files;
+﻿using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -17,15 +17,8 @@ namespace CourseMaster.Infrastructure.Database.Courses.Files
             CancellationToken token)
         {
             var courses = _dbContext.CoursesFiles
-                .Join(
-                    _dbContext.Courses,
-                    f => f.Id,
-                    c => c.Id,
-                    (f, c) => new {f, c}
-                ).Where(
-                    i => i.c.Status == CourseStatus.Pending || 
-                        i.c.Status == CourseStatus.Published
-                        ).Select(fc => fc.f);
+                .Where(cf => cf.Status == CourseFileStatus.SendedForModeration ||
+                        cf.Status == CourseFileStatus.AcceptedByAdmin);
 
 
             return await courses.Skip(offset)
@@ -39,14 +32,7 @@ namespace CourseMaster.Infrastructure.Database.Courses.Files
             int offset, 
             CancellationToken token)
         {
-            var courses = _dbContext.CoursesFiles
-                .Join(
-                    _dbContext.Courses,
-                    f => f.Id,
-                    c => c.Id,
-                    (f, c) => new { f, c }
-                )
-                .Select(fc => fc.f);
+            var courses = _dbContext.CoursesFiles.Where(cf => cf.CourseId == courseId);
 
             return await courses.Skip(offset)
                                 .Take(count)
@@ -60,15 +46,7 @@ namespace CourseMaster.Infrastructure.Database.Courses.Files
             CancellationToken token)
         {
             var courses = _dbContext.CoursesFiles
-               .Join(
-                   _dbContext.Courses,
-                   f => f.Id,
-                   c => c.Id,
-                   (f, c) => new { f, c }
-               ).Where(
-                   i => i.c.Status == CourseStatus.Published
-                       )
-               .Select(fc => fc.f);
+                .Where(cf => cf.Status == CourseFileStatus.AcceptedByAdmin);
 
 
             return await courses.Skip(offset)

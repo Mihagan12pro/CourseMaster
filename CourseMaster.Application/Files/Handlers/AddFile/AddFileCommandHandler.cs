@@ -1,12 +1,12 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
 using CourseMaster.Application.Courses.Repositories;
-using CourseMaster.Application.Courses.Repositories.Files;
 using CourseMaster.Application.Extensions;
+using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
 using Microsoft.AspNetCore.Http;
 
-namespace CourseMaster.Application.Courses.Handlers.AddFile
+namespace CourseMaster.Application.Files.Handlers.AddFile
 {
     internal class AddFileCommandHandler
         : ICommandHandler<AddFileCommand, Guid>

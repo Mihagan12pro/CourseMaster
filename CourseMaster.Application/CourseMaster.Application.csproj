@@ -16,4 +16,9 @@
     <ProjectReference Include="..\CourseMaster.Shared\CourseMaster.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Files\Contracts\" />
+    <Folder Include="Files\Handlers\GetFile\" />
+  </ItemGroup>
+
 </Project>

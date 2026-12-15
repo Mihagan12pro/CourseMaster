@@ -1,6 +1,6 @@
 ﻿using CourseMaster.Domain.Entities.Education;
 
-namespace CourseMaster.Application.Courses.Repositories.Files
+namespace CourseMaster.Application.Files.Reppositories
 {
     public interface IReadCourseFilesRepository
     {

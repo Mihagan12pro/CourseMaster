@@ -1,6 +1,6 @@
 ﻿using CourseMaster.Application.Auth;
 using CourseMaster.Application.Courses.Repositories;
-using CourseMaster.Application.Courses.Repositories.Files;
+using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Infrastructure.Database.Auth;
 using CourseMaster.Infrastructure.Database.Courses;
 using CourseMaster.Infrastructure.Database.Courses.Files;

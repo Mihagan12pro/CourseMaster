@@ -1,7 +1,7 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
 using CourseMaster.Domain.Enums;
 
-namespace CourseMaster.Application.Courses.Repositories.Files
+namespace CourseMaster.Application.Files.Reppositories
 {
     public interface IWriteCourseFilesRepository
     {

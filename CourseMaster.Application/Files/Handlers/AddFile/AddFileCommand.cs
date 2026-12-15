@@ -1,4 +1,4 @@
-﻿namespace CourseMaster.Application.Courses.Handlers.AddFile
+﻿namespace CourseMaster.Application.Files.Handlers.AddFile
 {
     public record AddFileCommand(
         Guid CourseId,

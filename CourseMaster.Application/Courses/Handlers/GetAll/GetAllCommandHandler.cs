@@ -1,14 +1,10 @@
 ﻿using CourseMaster.Application.Auth;
 using CourseMaster.Application.Courses.Contracts;
 using CourseMaster.Application.Courses.Repositories;
-using CourseMaster.Application.Courses.Repositories.Files;
-using CourseMaster.Application.Extensions;
 using CourseMaster.Domain.Entities.Education;
-using CourseMaster.Domain.Entities.Human;
 using CourseMaster.Domain.Enums;
 using CourseMaster.Shared;
 using Microsoft.AspNetCore.Http;
-using static System.Net.WebRequestMethods;
 
 namespace CourseMaster.Application.Courses.Handlers.GetAll
 {

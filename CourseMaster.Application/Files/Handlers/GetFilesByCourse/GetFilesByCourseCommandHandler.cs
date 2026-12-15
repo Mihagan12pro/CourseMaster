@@ -1,12 +1,12 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
 using CourseMaster.Application.Courses.Repositories;
-using CourseMaster.Application.Courses.Repositories.Files;
 using CourseMaster.Application.Extensions;
+using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
 using Microsoft.AspNetCore.Http;
 
-namespace CourseMaster.Application.Courses.Handlers.GetFilesByCourse
+namespace CourseMaster.Application.Files.Handlers.GetFilesByCourse
 {
     internal class GetFilesByCourseCommandHandler
         : ICommandHandler<GetFilesByCourseCommand, PaginatedCourseFilesDto>

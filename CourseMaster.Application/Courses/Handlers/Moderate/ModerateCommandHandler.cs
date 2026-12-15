@@ -1,5 +1,5 @@
 ﻿using CourseMaster.Application.Courses.Repositories;
-using CourseMaster.Application.Courses.Repositories.Files;
+using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Enums;
 
 namespace CourseMaster.Application.Courses.Handlers.Moderate
