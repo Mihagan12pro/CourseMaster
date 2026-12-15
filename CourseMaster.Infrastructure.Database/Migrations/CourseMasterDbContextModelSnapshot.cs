@@ -16,7 +16,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213153239_FixAddCourseAuthorsPivotTable";
+    public override string LastMigrationId => "20261214111019_AddFileAdderId";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,7 +27,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-        modelBuilder.Entity("CourseMaster.Domain.Entities.Course", b =>
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Education.Course", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -48,7 +48,40 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Courses");
             });
 
-        modelBuilder.Entity("CourseMaster.Domain.Entities.Employee", b =>
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Education.CourseFile", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("AdderId")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("CourseId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Path")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex("AdderId");
+
+                b.HasIndex("CourseId");
+
+                b.ToTable("CoursesFiles");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Human.Employee", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
@@ -72,7 +105,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Employees");
             });
 
-        modelBuilder.Entity("CourseMaster.Domain.Entities.User", b =>
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Human.User", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -161,9 +194,28 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Salts");
             });
 
-        modelBuilder.Entity("CourseMaster.Domain.Entities.User", b =>
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Education.CourseFile", b =>
             {
-                b.HasOne("CourseMaster.Domain.Entities.Employee", "Employee")
+                b.HasOne("CourseMaster.Domain.Entities.Human.User", "Adder")
+                    .WithMany("Files")
+                    .HasForeignKey("AdderId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("CourseMaster.Domain.Entities.Education.Course", "Course")
+                    .WithMany("CourseFiles")
+                    .HasForeignKey("CourseId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Adder");
+
+                b.Navigation("Course");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Human.User", b =>
+            {
+                b.HasOne("CourseMaster.Domain.Entities.Human.Employee", "Employee")
                     .WithMany("Users")
                     .HasForeignKey("EmployeeId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -174,13 +226,13 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("CourseMaster.Domain.Pivots.CourseAuthor", b =>
             {
-                b.HasOne("CourseMaster.Domain.Entities.User", null)
+                b.HasOne("CourseMaster.Domain.Entities.Human.User", null)
                     .WithMany()
                     .HasForeignKey("AuthorId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("CourseMaster.Domain.Entities.Course", null)
+                b.HasOne("CourseMaster.Domain.Entities.Education.Course", null)
                     .WithMany()
                     .HasForeignKey("CourseId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -189,7 +241,7 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("CourseMaster.Domain.ValueObjects.ModerationSolution", b =>
             {
-                b.HasOne("CourseMaster.Domain.Entities.Course", "Course")
+                b.HasOne("CourseMaster.Domain.Entities.Education.Course", "Course")
                     .WithMany("ModerationSolutions")
                     .HasForeignKey("CourseId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -198,14 +250,21 @@ partial class CourseMasterDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Course");
             });
 
-        modelBuilder.Entity("CourseMaster.Domain.Entities.Course", b =>
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Education.Course", b =>
             {
+                b.Navigation("CourseFiles");
+
                 b.Navigation("ModerationSolutions");
             });
 
-        modelBuilder.Entity("CourseMaster.Domain.Entities.Employee", b =>
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Human.Employee", b =>
             {
                 b.Navigation("Users");
+            });
+
+        modelBuilder.Entity("CourseMaster.Domain.Entities.Human.User", b =>
+            {
+                b.Navigation("Files");
             });
 #pragma warning restore 612, 618
     }

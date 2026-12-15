@@ -5,9 +5,9 @@ namespace CourseMaster.Domain.Enums
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum CourseStatus
     {
-        Created,
+        Draft,
 
-        Moderating,
+        Pending,
 
         Rejected,
 

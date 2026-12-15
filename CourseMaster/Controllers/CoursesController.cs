@@ -3,12 +3,18 @@ using CourseMaster.Application.Courses.Contracts;
 using CourseMaster.Application.Courses.Handlers.Create;
 using CourseMaster.Application.Courses.Handlers.EditCard;
 using CourseMaster.Application.Courses.Handlers.GetAll;
+using CourseMaster.Application.Courses.Handlers.GetAuthorsCourses;
 using CourseMaster.Application.Courses.Handlers.GetCard;
 using CourseMaster.Application.Courses.Handlers.GetLastModerated;
+using CourseMaster.Application.Courses.Handlers.GetPending;
 using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Application.Courses.Handlers.Resubmit;
 using CourseMaster.Application.Courses.Handlers.Send;
+using CourseMaster.Application.Files.Contracts;
+using CourseMaster.Application.Files.Handlers.AddFile;
+using CourseMaster.Application.Files.Handlers.GetFilesByCourse;
 using CourseMaster.Shared;
+using CourseMaster.Shared.AspNet.Services.Files;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,7 +37,7 @@ namespace CourseMaster.Controllers
         }
 
         [Authorize(Roles = "Admin,Teacher")]
-        [HttpGet("all")]
+        [HttpGet("published")]
         public async Task<IActionResult> GetAllAsync(
             [FromQuery] int page,
             [FromQuery] int pageSize,
@@ -45,6 +51,27 @@ namespace CourseMaster.Controllers
 
             var courses = await commandHandler.HandleAsync(
                 new GetAllCommand(pagination),
+                token
+            );
+
+            return Ok(courses);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("pending")]
+        public async Task<IActionResult> GetPendingAsync(
+            [FromQuery] int page,
+            [FromQuery] int pageSize,
+            [FromServices] ICommandHandler<GetPendingCoursesCommand, PaginatedCourcesDto> commandHandler,
+            CancellationToken token)
+        {
+            Pagination pagination = new Pagination(
+                page,
+                pageSize
+            );
+
+            var courses = await commandHandler.HandleAsync(
+                new GetPendingCoursesCommand(pagination),
                 token
             );
 
@@ -139,6 +166,70 @@ namespace CourseMaster.Controllers
             await commandHandler.HandleAsync(new ResubmitCommand(id), token);
 
             return Ok();
+        }
+
+        [Authorize(Roles = "Teacher")]
+        [HttpPost("{id}/files/upload")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> AddFilesAsync(
+            [FromServices] ICommandHandler<AddFileCommand, Guid> commandHandler,
+            [FromServices] IFilesService service,
+            [FromRoute] Guid id,
+            IFormFile file,
+            CancellationToken token)
+        {
+            string path = await service.SaveAsync(
+                file, 
+                token
+            );
+
+            Guid fileId = await commandHandler.HandleAsync(
+                new AddFileCommand(
+                    id,
+                    path, 
+                    file.FileName
+                ), 
+                token
+            );
+
+            return Created($"api/files/{fileId}", fileId);
+        }
+
+        [Authorize(Roles = "Teacher, Admin")]
+        [HttpGet("{id}/files")]
+        public async Task<IActionResult> GetCourseFiles(
+            [FromQuery] int page,
+            [FromQuery] int pageSize,
+            [FromRoute] Guid id,
+            [FromServices] ICommandHandler<GetFilesByCourseCommand, PaginatedCourseFilesDto> commandHandler,
+            CancellationToken token)
+        {
+            var result = await commandHandler.HandleAsync(
+                    new GetFilesByCourseCommand(id, new Pagination(page, pageSize)),
+                    token);
+
+            return Ok(result);
+        }
+
+        [Authorize(Roles = "Teacher")]
+        [HttpGet("your")]
+        public async Task<IActionResult> GetAuthorsCoursesAsync(
+            [FromQuery] int page,
+            [FromQuery] int pageSize,
+            [FromServices] ICommandHandler<GetAuthorsCoursesCommand, PaginatedCourcesDto> commandHandler,
+            CancellationToken token)
+        {
+            Pagination pagination = new Pagination(
+                page,
+                pageSize
+            );
+
+            var courses = await commandHandler.HandleAsync(
+                new GetAuthorsCoursesCommand(pagination),
+                token
+            );
+
+            return Ok(courses);
         }
     }
 }

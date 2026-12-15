@@ -1,5 +1,6 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
-using CourseMaster.Domain.Entities;
+using CourseMaster.Application.Courses.Repositories;
+using CourseMaster.Domain.Entities.Education;
 
 namespace CourseMaster.Application.Courses.Handlers.GetCard
 {

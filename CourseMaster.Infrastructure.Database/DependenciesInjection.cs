@@ -1,7 +1,9 @@
 ﻿using CourseMaster.Application.Auth;
-using CourseMaster.Application.Courses;
+using CourseMaster.Application.Courses.Repositories;
+using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Infrastructure.Database.Auth;
 using CourseMaster.Infrastructure.Database.Courses;
+using CourseMaster.Infrastructure.Database.Files;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,6 +24,9 @@ namespace CourseMaster.Infrastructure.Database
             services.AddScoped<ICoursesRepository, CoursesRepository>();
             services.AddScoped<IUsersRepository, UsersRepository>();
             services.AddScoped<IModeratedSolutionsRepository, ModeratedSolutionsRepository>();
+            
+            services.AddScoped<IWriteCourseFilesRepository, WriteCourseFilesRepository>();
+            services.AddScoped<IReadCourseFilesRepository, ReadCourseFilesRepository>();
 
             return services;
         }

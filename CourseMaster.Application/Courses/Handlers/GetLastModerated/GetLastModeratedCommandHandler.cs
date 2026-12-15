@@ -1,4 +1,5 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
+using CourseMaster.Application.Courses.Repositories;
 using CourseMaster.Domain.ValueObjects;
 using System;
 using System.Collections.Generic;

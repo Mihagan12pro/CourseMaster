@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
-namespace CourseMaster.Domain.Entities
+namespace CourseMaster.Domain.Entities.Human
 {
     public class Employee
     {

@@ -1,8 +1,8 @@
-﻿using CourseMaster.Domain.Enums;
-using CourseMaster.Domain.ValueObjects;
+﻿using CourseMaster.Domain.Entities.Education;
+using CourseMaster.Domain.Enums;
 using System.Text.Json.Serialization;
 
-namespace CourseMaster.Domain.Entities
+namespace CourseMaster.Domain.Entities.Human
 {
     public class User
     {
@@ -20,5 +20,8 @@ namespace CourseMaster.Domain.Entities
 
         [JsonIgnore]
         public Employee? Employee { get; set; }
+
+        [JsonIgnore]
+        public List<CourseFile>? Files { get; set; }
     }
 }
