@@ -110,6 +110,24 @@ namespace CourseMaster.Infrastructure.Database.Courses
                     .Skip(offset)
                     .Take(count)
                     .ToListAsync(token);
+
+        public async Task AddCoauthorAsync(
+            Guid courseId, 
+            Guid userId,
+            CancellationToken token)
+        {
+            await _dbContext.CourseAuthors.AddAsync(
+                new CourseAuthor
+                {
+                     AuthorId = userId,
+                     CourseId = courseId,
+                },
+                token
+            );
+
+            await _dbContext.SaveChangesAsync(token);
+        }
+
         public CoursesRepository(CourseMasterDbContext dbContext)
         {
             _dbContext = dbContext;

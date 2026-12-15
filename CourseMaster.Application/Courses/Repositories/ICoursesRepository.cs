@@ -44,5 +44,10 @@ namespace CourseMaster.Application.Courses.Repositories
             Guid authorId,
             Guid courseId,
             CancellationToken token);
+
+        Task AddCoauthorAsync(
+            Guid courseId,
+            Guid userId, 
+            CancellationToken token);
     }
 }

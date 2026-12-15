@@ -3,7 +3,7 @@ using CourseMaster.Application.Auth.Contracts;
 using CourseMaster.Domain.Entities.Human;
 using Microsoft.EntityFrameworkCore;
 
-namespace CourseMaster.Infrastructure.Database.Auth
+namespace CourseMaster.Infrastructure.Database.Users
 {
     internal class UsersRepository : IUsersRepository
     {
@@ -23,6 +23,19 @@ namespace CourseMaster.Infrastructure.Database.Auth
                        u => u.Id == id, 
                        token
                    );
+
+        public async Task<IEnumerable<User>> GetUsersAsync(
+            int count,
+            int offset,
+            CancellationToken token)
+        {
+            var users = await _dbContext.Users
+                .Skip(offset)
+                .Take(count)
+                .ToListAsync(token);
+
+            return users;
+        }
 
         public UsersRepository(CourseMasterDbContext dbContext)
         {

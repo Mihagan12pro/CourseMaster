@@ -14,5 +14,10 @@ namespace CourseMaster.Application.Auth
             LoginDto login, 
             CancellationToken token
         );
+
+        Task<IEnumerable<User>> GetUsersAsync(
+            int count,
+            int offset,
+            CancellationToken token);
     }
 }

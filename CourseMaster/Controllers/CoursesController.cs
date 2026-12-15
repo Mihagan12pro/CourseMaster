@@ -1,5 +1,6 @@
 ﻿using CourseMaster.Application;
 using CourseMaster.Application.Courses.Contracts;
+using CourseMaster.Application.Courses.Handlers.AddCoauthor;
 using CourseMaster.Application.Courses.Handlers.Create;
 using CourseMaster.Application.Courses.Handlers.EditCard;
 using CourseMaster.Application.Courses.Handlers.GetAll;
@@ -230,6 +231,25 @@ namespace CourseMaster.Controllers
             );
 
             return Ok(courses);
+        }
+
+        [Authorize(Roles = "Teacher")]
+        [HttpPost("{courseId}/coauthors/add")]
+        public async Task<IActionResult> AddCoauthorAsync(
+                [FromServices] ICommandHandler<AddCoauthorCommand> commandHandler,
+                [FromRoute] Guid courseId,
+                [FromBody] Guid userId,
+                CancellationToken token
+            )
+        {
+            AddCoauthorCommand command = new AddCoauthorCommand(
+                    courseId,
+                    userId
+                );
+
+            await commandHandler.HandleAsync(command, token);
+
+            return Ok();
         }
     }
 }
