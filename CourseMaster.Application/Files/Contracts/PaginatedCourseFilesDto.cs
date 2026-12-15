@@ -1,4 +1,4 @@
-﻿namespace CourseMaster.Application.Courses.Contracts
+﻿namespace CourseMaster.Application.Files.Contracts
 {
     public record PaginatedCourseFilesDto(
         int Count,

@@ -1,4 +1,4 @@
-﻿using CourseMaster.Application.Courses.Contracts;
+﻿using CourseMaster.Application.Files.Contracts;
 using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;

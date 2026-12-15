@@ -1,6 +1,7 @@
 ﻿using CourseMaster.Application.Courses.Contracts;
 using CourseMaster.Application.Courses.Repositories;
 using CourseMaster.Application.Extensions;
+using CourseMaster.Application.Files.Contracts;
 using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;

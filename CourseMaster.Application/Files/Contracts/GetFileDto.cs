@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace CourseMaster.Application.Courses.Contracts
+namespace CourseMaster.Application.Files.Contracts
 {
     public record GetFileDto(
         Guid Id, 

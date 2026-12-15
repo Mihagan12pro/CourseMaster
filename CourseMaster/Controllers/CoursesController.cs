@@ -10,6 +10,7 @@ using CourseMaster.Application.Courses.Handlers.GetPending;
 using CourseMaster.Application.Courses.Handlers.Moderate;
 using CourseMaster.Application.Courses.Handlers.Resubmit;
 using CourseMaster.Application.Courses.Handlers.Send;
+using CourseMaster.Application.Files.Contracts;
 using CourseMaster.Application.Files.Handlers.AddFile;
 using CourseMaster.Application.Files.Handlers.GetFilesByCourse;
 using CourseMaster.Shared;
@@ -191,7 +192,7 @@ namespace CourseMaster.Controllers
                 token
             );
 
-            return Created($"{Request.Path.Value.Replace("upload", "")}/{fileId}", fileId);
+            return Created($"api/files/{fileId}", fileId);
         }
 
         [Authorize(Roles = "Teacher, Admin")]

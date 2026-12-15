@@ -54,6 +54,11 @@ namespace CourseMaster.Infrastructure.Database.Courses.Files
                                 .ToListAsync();
         }
 
+        public async Task<CourseFile> GetFileByIdAsync(
+            Guid id,
+            CancellationToken token)
+                => await _dbContext.CoursesFiles.FirstAsync(cf => cf.Id == id, token);
+
         public ReadCourseFilesRepository(CourseMasterDbContext dbContext)
         {
             _dbContext = dbContext;                

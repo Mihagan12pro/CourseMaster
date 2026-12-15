@@ -1,6 +1,6 @@
 ﻿using CourseMaster.Domain.Enums;
 
-namespace CourseMaster.Application.Courses.Contracts
+namespace CourseMaster.Application.Files.Contracts
 {
     public record NewCourseFileDto(
         Guid AdderId,

@@ -23,5 +23,10 @@ namespace CourseMaster.Application.Files.Reppositories
             int offset,
             CancellationToken token
         );
+
+        Task<CourseFile> GetFileByIdAsync(
+            Guid id,
+            CancellationToken token
+        );
     }
 }
