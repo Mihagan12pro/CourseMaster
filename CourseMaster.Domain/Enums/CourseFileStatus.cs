@@ -5,7 +5,7 @@
         Draft,
 
         SendedToAuthor,
-        SendedForModeration,
+        SentForModeration,
 
         AcceptedByAuthor,
         RejectedByAuthor,

@@ -3,7 +3,7 @@ using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
-namespace CourseMaster.Infrastructure.Database.Courses.Files
+namespace CourseMaster.Infrastructure.Database.Files
 {
     internal class ReadCourseFilesRepository 
         : IReadCourseFilesRepository
@@ -17,13 +17,13 @@ namespace CourseMaster.Infrastructure.Database.Courses.Files
             CancellationToken token)
         {
             var courses = _dbContext.CoursesFiles
-                .Where(cf => cf.Status == CourseFileStatus.SendedForModeration ||
+                .Where(cf => cf.Status == CourseFileStatus.SentForModeration ||
                         cf.Status == CourseFileStatus.AcceptedByAdmin);
 
 
             return await courses.Skip(offset)
                                 .Take(count)
-                                .ToListAsync();
+                                .ToListAsync(token);
         }
 
         public async Task<IEnumerable<CourseFile>> GetCourseFilesForAuthorAsync(
@@ -36,7 +36,7 @@ namespace CourseMaster.Infrastructure.Database.Courses.Files
 
             return await courses.Skip(offset)
                                 .Take(count)
-                                .ToListAsync();
+                                .ToListAsync(token);
         }
 
         public async Task<IEnumerable<CourseFile>> GetCourseFilesAsync(
@@ -51,13 +51,27 @@ namespace CourseMaster.Infrastructure.Database.Courses.Files
 
             return await courses.Skip(offset)
                                 .Take(count)
-                                .ToListAsync();
+                                .ToListAsync(token);
         }
 
         public async Task<CourseFile> GetFileByIdAsync(
             Guid id,
             CancellationToken token)
                 => await _dbContext.CoursesFiles.FirstAsync(cf => cf.Id == id, token);
+
+        public async Task<IEnumerable<CourseFile>> GetFilesByAdderAsync(
+            Guid adderId, 
+            int count, 
+            int offset,
+            CancellationToken token)
+        {
+            var files = _dbContext.CoursesFiles.Where(
+                f => f.AdderId == adderId);
+
+            return await files.Skip(offset)
+                                .Take(count)
+                                .ToListAsync();
+        }
 
         public ReadCourseFilesRepository(CourseMasterDbContext dbContext)
         {

@@ -3,7 +3,7 @@ using CourseMaster.Application.Courses.Repositories;
 using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Infrastructure.Database.Auth;
 using CourseMaster.Infrastructure.Database.Courses;
-using CourseMaster.Infrastructure.Database.Courses.Files;
+using CourseMaster.Infrastructure.Database.Files;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

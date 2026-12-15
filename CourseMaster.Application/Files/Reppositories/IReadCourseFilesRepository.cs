@@ -24,6 +24,13 @@ namespace CourseMaster.Application.Files.Reppositories
             CancellationToken token
         );
 
+        Task<IEnumerable<CourseFile>> GetFilesByAdderAsync(
+           Guid adderId,
+           int count,
+           int offset,
+           CancellationToken token
+       );
+
         Task<CourseFile> GetFileByIdAsync(
             Guid id,
             CancellationToken token

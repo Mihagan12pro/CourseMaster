@@ -23,7 +23,7 @@ namespace CourseMaster.Application.Courses.Handlers.Resubmit
                 token
             );
 
-            await _writeFilesRepository.ChangeStatusAsync(
+            await _writeFilesRepository.ChangeFilesStatusAsync(
                 command.Id,
                 CourseFileStatus.RejectedByAdmin,
                 CourseFileStatus.AcceptedByAuthor,

@@ -25,10 +25,10 @@ namespace CourseMaster.Application.Courses.Handlers.Send
                 token
             );
 
-            await _writeCourseFilesRepository.ChangeStatusAsync(
+            await _writeCourseFilesRepository.ChangeFilesStatusAsync(
                 command.Id,
                 CourseFileStatus.AcceptedByAuthor,
-                CourseFileStatus.SendedForModeration,
+                CourseFileStatus.SentForModeration,
                 token
             );
         }

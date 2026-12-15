@@ -17,9 +17,9 @@ namespace CourseMaster.Application.Courses.Handlers.Moderate
 
             if (command.IsAccepted)
             {
-                await _writeFilesRepository.ChangeStatusAsync(
+                await _writeFilesRepository.ChangeFilesStatusAsync(
                     command.Id,
-                    CourseFileStatus.SendedForModeration,
+                    CourseFileStatus.SentForModeration,
                     CourseFileStatus.AcceptedByAdmin,
                     token
                 );
@@ -27,9 +27,9 @@ namespace CourseMaster.Application.Courses.Handlers.Moderate
                 return;
             }
 
-            await _writeFilesRepository.ChangeStatusAsync(
+            await _writeFilesRepository.ChangeFilesStatusAsync(
                     command.Id,
-                    CourseFileStatus.SendedForModeration,
+                    CourseFileStatus.SentForModeration,
                     CourseFileStatus.RejectedByAdmin,
                     token
                 );
