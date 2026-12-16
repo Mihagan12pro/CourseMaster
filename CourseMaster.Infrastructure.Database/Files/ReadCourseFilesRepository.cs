@@ -18,7 +18,8 @@ namespace CourseMaster.Infrastructure.Database.Files
         {
             var courses = _dbContext.CoursesFiles
                 .Where(cf => cf.Status == CourseFileStatus.SentForModeration ||
-                        cf.Status == CourseFileStatus.AcceptedByAdmin);
+                        cf.Status == CourseFileStatus.AcceptedByAdmin
+                        && cf.CourseId == courseId);
 
 
             return await courses.Skip(offset)

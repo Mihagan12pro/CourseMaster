@@ -101,13 +101,26 @@ export const api = {
   },
   async files(course) {
     const rows = await list(course ? 'courses/' + course + '/files' : 'files/your', 'files');
-    // Оба обработчика возвращают CourseId. В выдаче администратора бывают чужие курсы.
-    // При совпадающих именах не угадываем, к какой строке относится сохранённый ID.
     const saved = Object.entries(JSON.parse(sessionStorage.getItem(fileKey()) || '{}'));
-    return rows.filter(row => !course || row.id === course).map(row => {
-      const match = saved.filter(([, item]) => item.course === row.id && item.name === row.fileName);
-      const unique = rows.filter(f => f.id === row.id && f.fileName === row.fileName).length === 1;
-      return { ...row, course: row.id, id: unique && match.length === 1 ? match[0][0] : null };
+
+    return rows.map(row => {
+      // Новые ответы API могут содержать ID файла напрямую (id/fileId).
+      // В старом контракте поле id содержало CourseId; тогда используем
+      // сохранённый при загрузке ID файла, если сопоставление однозначно.
+      const savedMatches = saved.filter(([, item]) =>
+        item.course === (row.courseId ?? row.course ?? row.id) &&
+        item.name === row.fileName
+      );
+      const legacyCourseId = row.courseId ?? row.course ??
+        ((course && row.id === course) || savedMatches.length ? row.id : null);
+      const uniqueMatch = savedMatches.length === 1;
+
+      const fileId = row.fileId ??
+        (legacyCourseId && row.id === legacyCourseId
+          ? (uniqueMatch ? savedMatches[0][0] : null)
+          : row.id);
+
+      return { ...row, course: legacyCourseId ?? course ?? null, id: fileId };
     });
   },
   file: id => request('files/' + id),

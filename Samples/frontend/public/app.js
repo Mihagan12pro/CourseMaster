@@ -248,7 +248,7 @@ function fileRows(files) {
     ${f.id ? button('file/' + escape(f.id),'Открыть','next') : button('lookup','Указать ID')}
   </div>`).join('');
   return rows + (files.some(f => !f.id)
-    ? '<p class="hint">В списке сервер не передаёт ID файла. Чтобы открыть материал, укажите ID, полученный при загрузке.</p>' : '');
+    ? '<p class="hint">Для некоторых материалов ID файла недоступен. Если вы загружали файл ранее, укажите ID из окна загрузки.</p>' : '');
 }
 
 function editor(c) {
