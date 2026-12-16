@@ -16,10 +16,14 @@ namespace CourseMaster.Infrastructure.Database.Files
             int offset,
             CancellationToken token)
         {
+            Course course = await _dbContext.Courses.FirstAsync(
+                c => c.Id == courseId, token
+           );
+
             var courses = _dbContext.CoursesFiles
                 .Where(cf => cf.Status == CourseFileStatus.SentForModeration ||
                         cf.Status == CourseFileStatus.AcceptedByAdmin
-                        && cf.CourseId == courseId);
+                        && cf.CourseId == course.Id);
 
 
             return await courses.Skip(offset)
@@ -33,7 +37,11 @@ namespace CourseMaster.Infrastructure.Database.Files
             int offset, 
             CancellationToken token)
         {
-            var courses = _dbContext.CoursesFiles.Where(cf => cf.CourseId == courseId);
+            Course course = await _dbContext.Courses.FirstAsync(
+                c => c.Id == courseId, token
+            );
+
+            var courses = _dbContext.CoursesFiles.Where(cf => cf.CourseId == course.Id);
 
             return await courses.Skip(offset)
                                 .Take(count)
@@ -46,11 +54,17 @@ namespace CourseMaster.Infrastructure.Database.Files
             int offset,
             CancellationToken token)
         {
-            var courses = _dbContext.CoursesFiles
-                .Where(cf => cf.Status == CourseFileStatus.AcceptedByAdmin);
+            Course course = await _dbContext.Courses.FirstAsync(
+                c => c.Id == courseId, token
+            );
+
+            var files = _dbContext.CoursesFiles
+                .Where(cf => cf.Status == CourseFileStatus.AcceptedByAdmin
+                && cf.CourseId == course.Id
+            );
 
 
-            return await courses.Skip(offset)
+            return await files.Skip(offset)
                                 .Take(count)
                                 .ToListAsync(token);
         }

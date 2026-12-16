@@ -1,5 +1,6 @@
 using CourseMaster.Application;
 using CourseMaster.Application.Auth;
+using CourseMaster.CustomMiddlewares;
 using CourseMaster.Infrastructure.Database;
 using CourseMaster.Infrastructure.Security;
 using CourseMaster.Shared.AspNet;
@@ -122,6 +123,8 @@ namespace CourseMaster
 
             app.UseAuthentication();
             app.UseAuthorization();
+
+            app.UseMiddleware<ExceptionsMiddleware>();
 
             app.MapControllers();
 
