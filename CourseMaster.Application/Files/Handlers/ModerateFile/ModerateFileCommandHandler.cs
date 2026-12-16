@@ -1,6 +1,7 @@
 ﻿using CourseMaster.Application.Courses.Repositories;
 using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Enums;
+using CourseMaster.Shared.Exceptions.Client;
 
 namespace CourseMaster.Application.Files.Handlers.ModerateFile
 {
@@ -26,12 +27,12 @@ namespace CourseMaster.Application.Files.Handlers.ModerateFile
             );
 
             if (course.Status != CourseStatus.Published)
-                throw new Exception(
+                throw new BadRequestException(
                     "Files can only be moderated for published courses!"
                 );
 
             if (file.Status != CourseFileStatus.SentForModeration)
-                throw new InvalidOperationException(
+                throw new BadRequestException(
                    "Only files submitted for moderation can be moderated."
                 );
 

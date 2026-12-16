@@ -1,4 +1,5 @@
 ﻿using CourseMaster.Domain.Enums;
+using CourseMaster.Shared.Exceptions.Client;
 using Microsoft.AspNetCore.Http;
 
 namespace CourseMaster.Application.Extensions
@@ -23,7 +24,7 @@ namespace CourseMaster.Application.Extensions
                .Value;
 
             if (!Guid.TryParse(userId, out var id))
-                throw new UnauthorizedAccessException("Invalid user ID!!!");
+                throw new ForbidException("Invalid user ID!!!");
 
             return id;
         }

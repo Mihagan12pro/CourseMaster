@@ -1,5 +1,6 @@
 ﻿using CourseMaster.Application.Courses.Repositories;
 using CourseMaster.Application.Extensions;
+using CourseMaster.Shared.Exceptions.Client;
 using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
@@ -18,7 +19,7 @@ namespace CourseMaster.Application.Courses.Handlers.EditCard
             CancellationToken token)
         {
             if (!await _coursesRepository.CheckCourseHasCoauthorAsync(_httpContext.GetUserId(), command.Id, token))
-                throw new Exception("Only author can edit course card!");
+                throw new ForbidException("Only author can edit course card!");
 
             await _coursesRepository.EditCourseCard(
                 command.Id,
