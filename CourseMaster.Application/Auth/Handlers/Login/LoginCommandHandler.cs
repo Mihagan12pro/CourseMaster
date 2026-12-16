@@ -1,5 +1,6 @@
 ﻿using CourseMaster.Application.Auth.Contracts;
 using CourseMaster.Application.Services;
+using CourseMaster.Shared.Exceptions.Client;
 
 namespace CourseMaster.Application.Auth.Handlers.Login
 {
@@ -21,7 +22,7 @@ namespace CourseMaster.Application.Auth.Handlers.Login
             var user = await _repository.GetUserAsync(login, token);
 
             if (user == null)
-                throw new Exception("Invalid login or password!");//Temporary solution
+                throw new BadRequestException("Invalid login or password!");
 
             CreateSymmetricTokenDto createSymmetric = new CreateSymmetricTokenDto(
                 user.Id,

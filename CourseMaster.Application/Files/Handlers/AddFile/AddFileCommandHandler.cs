@@ -4,6 +4,7 @@ using CourseMaster.Application.Files.Contracts;
 using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
+using CourseMaster.Shared.Exceptions.Client;
 using Microsoft.AspNetCore.Http;
 
 namespace CourseMaster.Application.Files.Handlers.AddFile
@@ -27,7 +28,7 @@ namespace CourseMaster.Application.Files.Handlers.AddFile
             CourseFileStatus status = CourseFileStatus.Draft;
 
             if (course.Status != CourseStatus.Draft && course.Status != CourseStatus.Published)
-                throw new Exception("This course is not avaliable for editing!");
+                throw new BadRequestException("This course is not avaliable for editing!");
 
             bool isCoauthor = await _coursesRepository.CheckCourseHasCoauthorAsync(
                 _httpContext.GetUserId(), 
@@ -35,7 +36,7 @@ namespace CourseMaster.Application.Files.Handlers.AddFile
                 token);
 
             if (!isCoauthor)
-                throw new Exception("This user has no rights for editing this course!");
+                throw new ForbidException("This user has no rights for editing this course!");
             else
                 status = CourseFileStatus.AcceptedByAuthor;
 

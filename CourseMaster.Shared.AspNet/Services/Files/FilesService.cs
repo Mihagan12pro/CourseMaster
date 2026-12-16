@@ -1,4 +1,5 @@
-﻿using FileSignatures;
+﻿using CourseMaster.Shared.Exceptions.Client;
+using FileSignatures;
 using FileSignatures.Formats;
 using Microsoft.AspNetCore.Http;
 using System.Reflection;
@@ -24,10 +25,10 @@ namespace CourseMaster.Shared.AspNet.Services.Files
             else if (format is PowerPoint)
                 extension = "pptx";
             else
-                throw new Exception("Invalid file format!");
+                throw new BadRequestException("Invalid file format!");
 
             if (fileForm.Length > 50 * 1024 * 1024)
-                throw new Exception("The input file size must not exceed 50 MB!");
+                throw new BadRequestException("The input file size must not exceed 50 MB!");
 
             string path = Path.Combine(
                 Directory.GetParent(Assembly.GetExecutingAssembly().Location)

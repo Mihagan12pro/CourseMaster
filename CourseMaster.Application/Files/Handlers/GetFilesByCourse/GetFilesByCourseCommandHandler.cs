@@ -5,6 +5,7 @@ using CourseMaster.Application.Files.Contracts;
 using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Entities.Education;
 using CourseMaster.Domain.Enums;
+using CourseMaster.Shared.Exceptions.Client;
 using Microsoft.AspNetCore.Http;
 
 namespace CourseMaster.Application.Files.Handlers.GetFilesByCourse
@@ -61,7 +62,7 @@ namespace CourseMaster.Application.Files.Handlers.GetFilesByCourse
                     }
 
                 default:
-                    throw new Exception("Invalid role!");
+                    throw new ForbidException("Invalid role!");
             }
 
             return new PaginatedCourseFilesDto(

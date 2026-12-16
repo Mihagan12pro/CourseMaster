@@ -1,5 +1,6 @@
 ﻿using CourseMaster.Application.Extensions;
 using CourseMaster.Application.Files.Reppositories;
+using CourseMaster.Shared.Exceptions.Client;
 using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
@@ -21,12 +22,12 @@ namespace CourseMaster.Application.Files.Handlers.SendForModeration
             var file = await _readFilesRepository.GetFileByIdAsync(command.Id, token);
 
             if (file.Status != Domain.Enums.CourseFileStatus.AcceptedByAuthor)
-                throw new Exception(
+                throw new BadRequestException(
                     "Only files that have been accepted by the course author may be submitted for moderation!"
                     );
 
             if ((file.AdderId != _httpContext.GetUserId()))
-                throw new Exception(
+                throw new ForbidException(
                     "Only the user who added the file can submit it for moderation!"
                     );
 

@@ -3,6 +3,7 @@ using CourseMaster.Application.Courses.Repositories;
 using CourseMaster.Application.Extensions;
 using CourseMaster.Domain.Entities.Human;
 using CourseMaster.Domain.Enums;
+using CourseMaster.Shared.Exceptions.Client;
 using Microsoft.AspNetCore.Http;
 
 namespace CourseMaster.Application.Courses.Handlers.AddCoauthor
@@ -18,13 +19,13 @@ namespace CourseMaster.Application.Courses.Handlers.AddCoauthor
             CancellationToken token)
         {
             if (!await _coursesRepository.CheckCourseHasCoauthorAsync(_httpContext.GetUserId(), command.CourseId, token))
-                throw new Exception("Only a course co-author can add new course co-authors!");
+                throw new ForbidException("Only a course co-author can add new course co-authors!");
 
             User user = await _usersRepository.GetUserAsync(command.UserId, token);
             if (user == null)
-                throw new Exception($"The user with id = {command.UserId} does not exists!");
+                throw new NotFoundException($"The user with id = {command.UserId} does not exists!");
             else if (user.Role != Roles.Teacher)
-                throw new Exception("Only teachers can be coauthors of a course!");
+                throw new BadRequestException("Only teachers can be coauthors of a course!");
 
             await _coursesRepository.AddCoauthorAsync(
                 command.CourseId, 

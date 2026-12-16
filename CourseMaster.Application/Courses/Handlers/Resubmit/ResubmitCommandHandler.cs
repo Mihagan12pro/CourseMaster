@@ -2,6 +2,7 @@
 using CourseMaster.Application.Extensions;
 using CourseMaster.Application.Files.Reppositories;
 using CourseMaster.Domain.Enums;
+using CourseMaster.Shared.Exceptions.Client;
 using Microsoft.AspNetCore.Http;
 
 namespace CourseMaster.Application.Courses.Handlers.Resubmit
@@ -16,7 +17,7 @@ namespace CourseMaster.Application.Courses.Handlers.Resubmit
         public async Task HandleAsync(ResubmitCommand command, CancellationToken token)
         {
             if (!await _coursesRepository.CheckCourseHasCoauthorAsync(_httpContext.GetUserId(), command.Id, token))
-                throw new Exception("Only author can reopen course!");
+                throw new BadRequestException("Only author can reopen course!");
 
             await _coursesRepository.ResubmitCourseAsync(
                 command.Id, 
