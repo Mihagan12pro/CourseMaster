@@ -26,7 +26,7 @@ namespace CourseMaster.Application.Files.Handlers.GetAdderFiles
                 command.Pagination.Page,
                 command.Pagination.PageSize,
                 files.Select(c => new GetFileDto(
-                      c.CourseId,
+                      c.Id,
                       c.Name,
                       c.Status)
                 ));
