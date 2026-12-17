@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/" />
+  <Project Path="CourseMaster.Application/CourseMaster.Application.csproj" />
+  <Project Path="CourseMaster.Domain/CourseMaster.Domain.csproj" />
+  <Project Path="CourseMaster.Infrastructure.Database/CourseMaster.Infrastructure.Database.csproj" />
+  <Project Path="CourseMaster.Infrastructure.Security/CourseMaster.Infrastructure.Security.csproj" />
+  <Project Path="CourseMaster.Shared.AspNet/CourseMaster.Shared.AspNet.csproj" />
+  <Project Path="CourseMaster.Shared/CourseMaster.Shared.csproj" />
+  <Project Path="CourseMaster/CourseMaster.csproj" />
+</Solution>

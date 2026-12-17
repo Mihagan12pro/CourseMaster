@@ -5,6 +5,7 @@ using System.Reflection;
 
 namespace CourseMaster.Shared.AspNet.Services.Files
 {
+    [Obsolete]
     internal class FilesService : IFilesService
     {
         private readonly IFileFormatInspector _inspector;

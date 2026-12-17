@@ -7,7 +7,7 @@ namespace CourseMaster.Shared.AspNet
     {
         public static IServiceCollection AddAspNetServices(this IServiceCollection services)
         {
-            services.AddScoped<IFilesService, FilesService>();
+            services.AddScoped<IFilesService, FilesServiceV2>();
 
             return services;
         }
