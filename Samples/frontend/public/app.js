@@ -11,8 +11,12 @@ const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll(
 const labels = {
   your: 'Мои курсы', published: 'Каталог', pending: 'На проверке', files: 'Мои файлы',
   Draft: 'Черновик', Pending: 'На проверке', Published: 'Опубликован', Rejected: 'На доработке',
-  AcceptedByAuthor: 'Добавлен автором', SentForModeration: 'На проверке', AcceptedByAdmin: 'Одобрен',
-  RejectedByAdmin: 'Отклонён', SendedToAuthor: 'У автора', RejectedByAuthor: 'Отклонён автором'
+  AcceptedByAuthor: 'Принят автором',
+  SentForModeration: 'На проверке',
+  AcceptedByAdmin: 'Одобрен администратором',
+  RejectedByAdmin: 'Отклонён администратором',
+  SendedToAuthor: 'Передан автору',
+  RejectedByAuthor: 'Отклонён автором'
 };
 const badge = status => `<span class="badge ${escape(status)}">${escape(labels[status] || status)}</span>`;
 const title = c => escape(c.title || 'Курс без названия');
@@ -171,7 +175,7 @@ function catalog(main, courses) {
     </div>
     <div class="tools">
       <div class="filters">${mine ? ['', 'Draft', 'Pending', 'Published', 'Rejected'].map(key =>
-        `<button data-status="${key}">${({ Draft:'Черновики', Published:'Опубликованы' })[key] || labels[key] || 'Все'}</button>`).join('') : ''}</div>
+        `<button data-status="${key}">${({ Draft:'Черновики', Pending:'На проверке', Published:'Опубликованы', Rejected:'На доработке' })[key] || 'Все'}</button>`).join('') : ''}</div>
       <span class="field">${icon('search')}<input type="search" aria-label="Поиск курсов" placeholder="Поиск курсов" value="${escape(query)}"></span>
     </div>
     <div id="results"></div><div class="pages"></div>`;
@@ -268,7 +272,7 @@ function editor(c) {
 }
 
 async function coauthor(c) {
-  const users = (await service().users()).filter(u => u.role === 'Teacher' && !u.areYou);
+  const users = (await service().users()).filter(u => String(u.role).toLowerCase() === 'teacher' && !u.areYou);
   if (current !== c) return;
   if (!users.length) return notify('Других преподавателей нет.');
   modal('Добавить соавтора', `<label>Преподаватель<select name="teacher" required>
@@ -281,11 +285,11 @@ async function coauthor(c) {
 }
 
 function upload(c) {
-  modal('Загрузить материал', `<label>Файл<input type="file" required name="file" accept=".pdf,.docx,.pptx,.doc,.ppt"></label>
+  modal('Загрузить материал', `<label>Файл<input type="file" required name="file" accept=".pdf,.docx,.pptx"></label>
     <p>PDF, Word или PowerPoint, до 50 МБ.</p>`, save('Загрузить'), async form => {
     const file = form.get('file');
-    if (!file.size || file.size > 50 * 1024 * 1024 || !/\.(pdf|docx?|pptx?)$/i.test(file.name)) {
-      throw new Error('Выберите непустой документ подходящего размера и формата.');
+    if (!file.size || file.size > 50 * 1024 * 1024 || !/\.(pdf|docx|pptx)$/i.test(file.name)) {
+      throw new Error('Выберите непустой файл PDF, DOCX или PPTX размером до 50 МБ.');
     }
     const id = await service().upload(c.id, file);
     await render();
@@ -308,14 +312,19 @@ async function fileDialog(id) {
   if (turn !== version) return;
   selected = f;
   let actions = '';
-  if (teacher() && f.status === 'AcceptedByAuthor' && current?.status !== 'Draft') actions = save('На проверку');
-  if (!teacher() && f.status === 'SentForModeration' && current?.status !== 'Pending') {
+  // Бэкенд разрешает отправку только AcceptedByAuthor и только добавившему файл.
+  if (teacher() && f.status === 'AcceptedByAuthor') {
+    actions = save('Отправить на модерацию');
+  }
+  // Отдельная модерация материалов доступна администратору только после публикации курса.
+  if (!teacher() && f.status === 'SentForModeration' && (!current || current.status === 'Published')) {
     actions = '<button class="danger" value="reject">Отклонить</button>' + save('Одобрить');
   }
   modal('Материал', `<h3>${escape(f.fileName)}</h3>${badge(f.status)}
     <label>ID файла<input readonly value="${escape(f.id)}"></label>
     ${button('download','Скачать файл','download')}
-    ${current?.status === 'Draft' || current?.status === 'Pending' ? '<p>Материалы проверяются вместе с курсом.</p>' : ''}`,
+    ${current?.status === 'Draft' || current?.status === 'Pending' || current?.status === 'Rejected'
+      ? '<p>Материалы проходят модерацию вместе с курсом. Отдельная модерация доступна для материалов опубликованного курса.</p>' : ''}`,
     actions, async (_, decision) => {
       if (!actions) return;
       if (teacher()) await service().sendFile(id);
